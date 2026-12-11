@@ -117,7 +117,14 @@ Después del script, una vez por máquina:
 | `npm run lint` | Ejecuta Oxlint para analizar el código en busca de errores y malas prácticas. Oxlint es un linter rápido escrito en Rust que complementa las reglas de TypeScript. |
 | `npm run preview` | Sirve localmente el build de producción generado por `npm run build`. Útil para probar el resultado final antes de desplegar a producción. |
 
-## 6. Colaboradores
+## 6. Licencia
+
+El código fuente es público bajo la **Functional Source License 1.1 (FSL-1.1-ALv2)**, con Viavervit (Ecuador) como titular de los derechos. Puedes leer, estudiar, modificar y usar el panel internamente; **no** puedes ofrecerlo como producto o servicio comercial que compita con él sin permiso expreso. Cada versión se convierte automáticamente a **Apache-2.0** dos años después de su publicación. Ver el archivo `LICENSE`.
+
+> [!NOTE]
+> FSL no es una licencia OSI (open source en sentido estricto) sino *source-available*: prioriza que el código sea público y útil sin permitir el free-riding comercial.
+
+## 7. Colaboradores
 
 A continuación se presentan a las personas que están aportando al desarrollo de este proyecto.
 
