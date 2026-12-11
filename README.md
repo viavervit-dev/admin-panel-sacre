@@ -75,7 +75,39 @@ Este comando iniciará el servidor de desarrollo de Vite con hot reload habilita
 npm run dev
 ```
 
-## 4. Comandos disponibles
+## 4. Flujo de desarrollo con agentes
+
+Este proyecto se desarrolla con [OpenCode](https://opencode.ai) usando un orquestador (`lead`) y subagentes especializados definidos en `.opencode/`, además de tres servidores MCP y un plugin.
+
+**Lo que ya trae el repositorio** (llega solo con `git clone`):
+
+- Agentes, skills y comandos en `.opencode/` con el orquestador configurado en `.opencode/opencode.jsonc`.
+- El plugin **Ponytail** y los MCP **CodeGraph** (índice de código) y **Context7** (documentación de librerías), declarados en `.opencode/opencode.jsonc`. OpenCode autoinstala el plugin al iniciar.
+
+**Lo que es por máquina** (binarios y credenciales, no se versionan) y configura el script de bootstrap:
+
+```txt
+bash scripts/dev-setup.sh
+```
+
+El script deja las dependencias del proyecto con `npm ci`, instala **CodeGraph** (`npm i -g @colbymchenry/codegraph`, versión fijada) y construye el índice local del repo con `codegraph init`, descarga **engram** (memoria persistente) desde su release fijada con verificación de checksum e integra el flujo con `engram setup opencode`, y crea `.env` si falta. Si OpenCode CLI no está instalado, imprime el instalador oficial para ejecutarlo a mano. Los archivos de índice y memoria (`.codegraph/`, `.engram/`) quedan fuera de git.
+
+> [!NOTE]
+> `engram setup opencode` escribe en tu configuración global de OpenCode (`~/.config/opencode/`): registra el servidor MCP, copia el plugin de sesión y añade la barra de estado. Es idempotente y es la integración oficial de Engram, pero toca tu máquina, no solo el repo.
+
+Después del script, una vez por máquina:
+
+1. Abre una terminal nueva y ejecuta `opencode mcp list` — verifica que `codegraph`, `context7` y `engram` aparezcan conectados.
+2. Configura tus credenciales de modelos: `opencode auth login` (personal, nunca se sube al repo).
+3. Abre `opencode` en la raíz del proyecto: el agente por defecto debe ser `lead`.
+
+> [!WARNING]
+> `.opencode/opencode.jsonc` declara comandos locales (MCP) y plugins que se ejecutan/instalan al abrir el proyecto: trátalo como **código ejecutable** en revisiones de PR. Nunca abras con `opencode` un fork o checkout de PR de terceros sin haber revisado ese archivo.
+
+> [!NOTE]
+> Los permisos personales de bash/edición de cada desarrollador viven en su `~/.config/opencode/opencode.jsonc` y no forman parte del flujo del proyecto. Las instrucciones compartidas sí viajan versionadas en `AGENTS.md` y `PRODUCT.md`.
+
+## 5. Comandos disponibles
 
 | Comando | Descripción |
 |---------|-------------|
@@ -84,7 +116,7 @@ npm run dev
 | `npm run lint` | Ejecuta Oxlint para analizar el código en busca de errores y malas prácticas. Oxlint es un linter rápido escrito en Rust que complementa las reglas de TypeScript. |
 | `npm run preview` | Sirve localmente el build de producción generado por `npm run build`. Útil para probar el resultado final antes de desplegar a producción. |
 
-## 5. Colaboradores
+## 6. Colaboradores
 
 A continuación se presentan a las personas que están aportando al desarrollo de este proyecto.
 
