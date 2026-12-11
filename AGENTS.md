@@ -7,25 +7,27 @@
    - [2.2 Flujo de Dependencias](#22-flujo-de-dependencias)
    - [2.3 Routing](#23-routing)
    - [2.4 Convenciones de Nombrado](#24-convenciones-de-nombrado)
-3. [Skills Disponibles](#3-skills-disponibles)
-4. [Reglas de Codificación](#4-reglas-de-codificación)
-   - [4.1 Idioma](#41-idioma)
-   - [4.2 Manejo de Estado](#42-manejo-de-estado)
-   - [4.3 Formularios](#43-formularios)
-   - [4.4 Manejo de Errores](#44-manejo-de-errores)
-   - [4.5 Variables de Entorno](#45-variables-de-entorno)
-   - [4.6 Imports](#46-imports)
+3. [Reglas de Codificación](#3-reglas-de-codificación)
+   - [3.1 Idioma](#31-idioma)
+   - [3.2 Manejo de Estado](#32-manejo-de-estado)
+   - [3.3 Formularios](#33-formularios)
+   - [3.4 Manejo de Errores](#34-manejo-de-errores)
+   - [3.5 Variables de Entorno](#35-variables-de-entorno)
+   - [3.6 Imports](#36-imports)
+   - [3.7 Verificación](#37-verificación)
 
 ## 1. Stack tecnológico
 
 - **Frontend:** React 19 + TypeScript 7 + Vite 8
-- **Estilos:** Tailwind CSS v4 + shadcn/ui (base-nova)
+- **Estilos:** Tailwind CSS v4
+- **Componentes UI:** Propios, escritos en el repo (decisión: no usar componentes de terceros)
 - **Estado:** Zustand (estado global) + React Query (estado servidor)
 - **Routing:** React Router v8
 - **Formularios:** React Hook Form + Zod (validación)
 - **Animaciones:** Motion (Framer Motion)
 - **Iconos:** Lucide React
 - **Linting:** Oxlint
+- **Testing:** Vitest + React Testing Library + jsdom
 
 ## 2. Arquitectura del Proyecto
 
@@ -53,7 +55,7 @@ Contiene la configuración de la aplicación, providers y el router. **No pongas
 
 Archivos actuales:
 - `app.tsx` → Componente raíz con router configuration
-- `providers.tsx` → Providers globales (QueryClientProvider, Toaster)
+- `providers.tsx` → Providers globales (QueryClientProvider)
 
 #### `src/features/` — Módulos de negocio
 Cada carpeta es una feature (ej: auth, products, customers). **Se crean según necesidad.** Una feature típica contiene:
@@ -70,10 +72,10 @@ Solo código que se usa en **2 o más features diferentes**. No muevas código a
 
 Subdirectorios actuales:
 - `api/` → Cliente HTTP (fetch) y configuración de React Query
-- `lib/` → Utilidades puras (cn, formatDate, etc.)
 
 Subdirectorios que se crean cuando se necesiten:
-- `components/ui/` → Componentes de shadcn/ui
+- `components/ui/` → Componentes de UI propios (nunca de librerías de terceros)
+- `lib/` → Utilidades puras (formatDate, etc.)
 - `hooks/` → Hooks genéricos (useDebounce, useMediaQuery)
 - `types/` → Tipos globales
 
@@ -157,57 +159,14 @@ const router = createBrowserRouter([
 | Types | `PascalCase` o `camelCase` | `User.ts` (tipo) o `user.types.ts` (archivo) |
 | Archivos de test | Mismo nombre + `.test` | `ProductCard.test.tsx` |
 
-## 3. Skills Disponibles
+## 3. Reglas de Codificación
 
-Usa estas skills según el contexto. Carga la skill ANTES de trabajar si el contexto lo requiere.
-
-### Componentes y UI
-- **shadcn** — Agregar, buscar, configurar componentes shadcn/ui
-- **tailwind-4-docs** — Tailwind CSS v4, utilities, migración desde v3
-- **break-ui** — Stress-test UI con datos extremos (nombres largos, listas vacías)
-- **apple-design** — Gestos, spring animations, materiales translúcidos
-
-### Diseño y UX
-- **impeccable** — Auditoría completa de diseño (critique, audit, polish)
-- **emil-design-eng** — Filosofía de diseño: invisible details, hover states, transitions
-- **modern-web-guidance** — Mejores prácticas web (HTML/CSS/JS, APIs del navegador, a11y)
-- **fix-layout-shift** — Encontrar y arreglar layout shifts (CLS, contenido que salta)
-
-### Animaciones
-- **animate** — Crear animaciones desde cero (curva, duración, propiedades)
-- **choreograph** — Coordinar múltiples elementos animados (stagger, secuencias)
-- **animation-performance** — Fix frame drops, optimizar rendimiento
-- **improve-animations** — Auditar animaciones existentes y proponer mejoras
-- **find-animation-opportunities** — Encontrar dónde agregar motion en la UI
-- **remove-animations** — Quitar animaciones innecesarias
-- **animation-vocabulary** — Glosario: describir efectos de motion con nombres exactos
-- **react-view-transitions** — View Transition API (page transitions, shared elements)
-
-### React y TypeScript
-- **react-best-practices** — 70 reglas de optimización React/Next.js (Vercel)
-- **composition-patterns** — Compound components, state lifting, evitar boolean props
-- **typescript-strict** — Activar strict mode y fix errors
-- **typescript-project-setup** — Configuración inicial de proyecto TypeScript
-- **typescript-build-references** — Project references, incremental builds
-- **typescript-publish-types** — Publicar declaraciones .d.ts
-- **typescript-update** — Actualizar versión de TypeScript
-
-### Workflow y Tooling
-- **create-commit** — Mensajes de commit con conventional commits
-- **work-unit-commits** — Planear commits como unidades de trabajo revisables
-- **chained-pr** — Dividir PRs grandes en PRs encadenados
-- **pr-content-generator** — Generar contenido de PR desde commits
-- **security-audit** — Auditoría de seguridad multi-fase
-- **go-testing** — Patrones de testing en Go (si aplica)
-
-## 4. Reglas de Codificación
-
-### 4.1. Idioma
+### 3.1. Idioma
 - Código: inglés
 - Comentarios en el código y documentación: español
 - UI: español de Ecuador
 
-### 4.2. Manejo de Estado
+### 3.2. Manejo de Estado
 
 **Regla general:** Usa el nivel de estado más bajo posible.
 
@@ -235,7 +194,7 @@ const { data: products } = useProducts()
 const { user } = useAuthStore()
 ```
 
-### 4.3. Formularios
+### 3.3. Formularios
 
 Usa **React Hook Form** + **Zod** para todos los formularios.
 
@@ -277,7 +236,7 @@ export function LoginForm() {
 - Valida en cliente (Zod) Y servidor
 - Muestra errores de forma accesible (aria-describedby)
 
-### 4.4. Manejo de Errores
+### 3.4. Manejo de Errores
 
 **Capas de manejo de errores:**
 
@@ -312,7 +271,7 @@ export function LoginForm() {
 - ✅ Muestra mensajes user-friendly
 - ✅ Loguea errores técnicos para debugging
 
-### 4.5. Variables de Entorno
+### 3.5. Variables de Entorno
 
 Vite usa `import.meta.env` para variables de entorno.
 
@@ -336,7 +295,7 @@ const apiUrl = process.env.API_URL
 - ✅ Usa variables de servidor para secrets
 - ✅ Valida que las variables requeridas existan al iniciar
 
-### 4.6. Imports
+### 3.6. Imports
 
 - Usa aliases: `@/shared/...`, `@/features/...`
 - Importa directamente, evita barrel files (index.ts) para mejorar tree-shaking
@@ -351,3 +310,16 @@ import { useProducts } from '../api/useProducts'
 // ❌ Evitar (barrel files)
 import { Button, Input, Select } from '@/shared/components/ui'
 ```
+
+### 3.7. Verificación
+
+Antes de entregar cualquier cambio de código, estos comandos deben pasar:
+
+```bash
+npx tsc -b     # typecheck (incluye los archivos de test)
+npm run lint   # oxlint
+npm test       # smoke tests con Vitest
+npm run build  # tsc -b + vite build
+```
+
+**Tests:** los archivos de prueba viven junto al código que prueban (`Componente.test.tsx`) y corren en jsdom con React Testing Library. Por ahora son smoke tests: comprueban que la app y sus piezas montan sin errores, no el comportamiento de negocio. La configuración global está en `src/test/setup.ts` y las variables de entorno de prueba se definen en `test.env` de `vite.config.ts`.

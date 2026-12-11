@@ -26,7 +26,7 @@ src/
 ## 2. Stack tecnológico
 
 - **Frontend:** React 19 + TypeScript 7 + Vite 8
-- **Estilos:** Tailwind CSS v4 + shadcn/ui (base-nova)
+- **Estilos:** Tailwind CSS v4 (componentes UI propios, sin librerías de terceros)
 - **Estado:** Zustand (estado global) + React Query (estado servidor)
 - **Routing:** React Router v8
 - **Formularios:** React Hook Form + Zod (validación)

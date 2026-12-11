@@ -47,7 +47,7 @@ El admin panel hace posible la operación de la tienda virtual Sacré, que a su 
 - Clasificación por categorías (definición pendiente)
 
 ### Stack tecnológico
-- **Frontend**: React con TypeScript + Tailwind CSS + shadcn/ui
+- **Frontend**: React con TypeScript + Tailwind CSS
 - **API**: Python con FastAPI (en otro repositorio, este proyecto consume la API)
 
 ### Contexto
