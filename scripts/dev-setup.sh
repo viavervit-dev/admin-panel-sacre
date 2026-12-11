@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara el flujo de desarrollo con agentes (OpenCode + MCPs + Ponytail) en una máquina nueva.
+# Prepara el flujo de desarrollo con agentes (OpenCode + MCPs) en una máquina nueva.
 # Idempotente: solo hace lo que falta. Nota: registra Engram en la configuración GLOBAL de
 # OpenCode de tu usuario (`engram setup opencode`); lo demás (plugin, MCPs portables) queda
 # declarado en el repo (.opencode/opencode.jsonc). Tus credenciales de modelos y permisos
@@ -100,10 +100,6 @@ if command -v engram >/dev/null 2>&1; then
 else
   aviso "engram no quedó disponible; instala el binario y vuelve a correr este script."
 fi
-
-nota "Ponytail (plugin de OpenCode)"
-# Declarado y versionado en .opencode/opencode.jsonc: OpenCode lo autoinstala al iniciar.
-if command -v opencode >/dev/null 2>&1; then ok "declarado en .opencode/opencode.jsonc (autoinstalado al iniciar OpenCode)"; else aviso "requiere OpenCode (paso anterior)"; fi
 
 nota "Variables de entorno"
 if [ ! -f .env ]; then

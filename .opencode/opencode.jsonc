@@ -3,10 +3,8 @@
   "instructions": [
     "PRODUCT.md"
   ],
-  // El plugin Ponytail (versión fijada: subirla es un cambio explícito en PR) se autoinstala al iniciar OpenCode.
-  "plugins": [
-    "@dietrichgebert/ponytail@5.3.3"
-  ],
+  // Ponytail es una decisión personal por máquina (opencode plugin add @dietrichgebert/ponytail), no del repo:
+  // declararlo aquí además de la config global duplicaba el registro y hacía fallar una de las dos cargas.
   // CodeGraph y Context7 viajan con el repo; Engram se registra por máquina con `engram setup opencode`
   // (su plugin quema rutas absolutas del binario, vía scripts/dev-setup.sh) para no duplicar el servidor.
   "mcp": {

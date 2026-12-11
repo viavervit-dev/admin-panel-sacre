@@ -82,7 +82,8 @@ Este proyecto se desarrolla con [OpenCode](https://opencode.ai) usando un orques
 **Lo que ya trae el repositorio** (llega solo con `git clone`):
 
 - Agentes, skills y comandos en `.opencode/` con el orquestador configurado en `.opencode/opencode.jsonc`.
-- El plugin **Ponytail** y los MCP **CodeGraph** (índice de código) y **Context7** (documentación de librerías), declarados en `.opencode/opencode.jsonc`. OpenCode autoinstala el plugin al iniciar.
+- Los MCP **CodeGraph** (índice de código) y **Context7** (documentación de librerías), declarados en `.opencode/opencode.jsonc`.
+- El plugin **Ponytail** NO viaja con el repo: es una preferencia personal por máquina. Si lo quieres, instálalo con `opencode plugin add @dietrichgebert/ponytail` (no lo declares además en el proyecto, o se registrará dos veces).
 - La validación del formato de mensajes de commit en `.githooks/commit-msg` (cero dependencias; `npm install` o el bootstrap activan `core.hooksPath`, y puede saltarse con `--no-verify`).
 
 **Lo que es por máquina** (binarios y credenciales, no se versionan) y configura el script de bootstrap:
