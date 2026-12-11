@@ -1,0 +1,64 @@
+name: Synchronize Development
+
+on:
+  workflow_run:
+    workflows: ["Publish Release"]
+    types:
+      - completed
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  sync_development:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' }}
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+      - name: Crear Pull Request hacia development
+        run: |
+          # 1. Asegurarnos de tener las últimas referencias locales de ambas ramas
+          git fetch origin main development
+
+          # 2. Leemos el título del último commit en main
+          ULTIMO_COMMIT=$(git log -1 --format=%s origin/main)
+          echo "Último commit detectado en main: '$ULTIMO_COMMIT'"
+          
+          if echo "$ULTIMO_COMMIT" | grep -q "^chore(release):"; then
+            echo "Validación superada: El commit es de una release."
+          else
+            echo "Abortando: El commit no tiene el prefijo de release."
+            exit 0
+          fi
+          
+          # 3. Contar cuántos commits existen en 'main' que NO están en 'development'
+          NUEVOS_COMMITS=$(git rev-list --count origin/development..origin/main)
+          
+          if [ "$NUEVOS_COMMITS" -eq "0" ]; then
+            echo "No hay commits nuevos en 'main'. Ambas ramas ya están sincronizadas."
+            exit 0
+          fi
+
+          # 4. Comprobar si ya existe un PR de sincronización abierto
+          PR_ABIERTO=$(gh pr list --base development --head main --state open --json number --jq 'length')
+          
+          if [ "$PR_ABIERTO" -gt "0" ]; then
+            echo "Hay cambios, pero ya existe un PR de sincronización abierto. Omitiendo creación."
+            exit 0
+          fi
+
+          # 5. Crear el PR de forma segura
+          gh pr create \
+            --base development \
+            --head main \
+            --title "Sincronización post-release" \
+            --body "Este Pull Request fue generado automáticamente por GitHub Actions.
+          
+          **Propósito:**
+          - Llevar los cambios del último Release publicado en \`main\` de vuelta a \`development\`.
+          - Evitar conflictos de fusión en el próximo ciclo de desarrollo."
