@@ -4,7 +4,7 @@ description: "Use when creating or rewriting a commit message. Not for git log, 
 license: Apache-2.0
 metadata:
   author: "theasintota"
-  version: "2.1"
+  version: "2.2"
 ---
 
 ## Activation Contract
@@ -17,6 +17,15 @@ Apply when creating, rewriting, or editing commits (intermediate or squash merge
 
 **ALL commit messages (subject, body, and footers) MUST be written in Spanish.** This is non-negotiable. Regardless of the language used in this skill documentation, the actual commit output must always be in Spanish following nominal phrase structure.
 
+## El mensaje es entrada de un pipeline
+
+Todo commit, sin importar su prefijo, es leído por `pr-content-generator`, que construye la PR **solo** con los mensajes: lo que no está escrito, no existe. Además, los tipos publicados (`feat`/`fix`/`perf` y `BREAKING CHANGE`) aparecen textualmente en las notas de release de `semantic-release` (subject como encabezado + body completo). Obligaciones:
+
+- **Todo commit**: el body debe contener los datos operativos que nadie puede deducir sin leer el código — comandos a ejecutar tras el pull, nombres exactos de variables de entorno afectadas, dependencias, configuraciones, qué se verificó y limitaciones conocidas.
+- **Migraciones, dependencias, variables de entorno**: mencionar la keyword y el nombre exacto (p. ej. `VITE_API_URL`, `package-lock.json`): las "acciones requeridas" de la PR salen de esa detección, y si el commit no lo dice, la PR tampoco.
+- **Squash `feat`/`fix`/`perf`**: subject y body son copy publicado para todo el equipo — impacto para quien usa el panel, sin rutas internas ni jerga de infraestructura. En tipos ocultos, la lista de archivos y tareas es bienvenida.
+- Un mensaje vago ("varios ajustes", "fix") degrada a la vez la PR, la nota de release y el historial: escribir bien cuesta segundos; no hacerlo obliga a releer el diff completo.
+
 ## Hard Rules
 
 1. **Spanish nominal phrase** (never imperative): describe WHAT the change is, not what to do
@@ -28,7 +37,7 @@ Apply when creating, rewriting, or editing commits (intermediate or squash merge
 7. **`feat`/`fix`/`perf`** reserved for squash merge with functional changes; if refactoring, maintenance, or other predominates, use appropriate type even in squash merge. Intermediate commits → `add`
 8. **ONLY staged changes**: run `git diff --cached` BEFORE proposing message. Ignore unstaged files. If there are relevant unstaged changes, mention it to user. If the staged diff answers more than one purpose, stop and hand off to `plan-commits` instead of drafting a message
 9. **Double `-m`**: `git commit -m '<subject>' -m '<body>'` with single quotes. Never single `-m` with embedded line breaks
-10. **Compact body**: one brief paragraph (2-4 sentences) or paragraph + lists. Never multiple paragraphs without list between them. Don't list technical layers; organize around what the change achieves. Don't insert line breaks mid-sentence
+10. **Compact body**: one brief paragraph (2-4 sentences) or paragraph + lists. Never multiple paragraphs without list between them. Don't list technical layers; organize around what the change achieves. Don't insert line breaks mid-sentence. El body también alimenta a `pr-content-generator`: ver "El mensaje es entrada de un pipeline"
 11. **HARD STOP**: show complete message and ask "¿Ejecuto este commit?" BEFORE executing. Never execute without explicit user confirmation
 
 ## Execution Steps

@@ -8,6 +8,7 @@ const types = [
   { type: "wip", hidden: true },
   { type: "add", hidden: true },
   { type: "perf", section: "⚡️ Mejoras de Rendimiento", hidden: false },
+  { type: "revert", section: "↩️ Reversiones", hidden: false },
   { type: "chore", hidden: true }
 ];
 

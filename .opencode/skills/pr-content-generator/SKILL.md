@@ -4,7 +4,7 @@ description: "Use when generating a pull request title and description from the 
 license: Apache-2.0
 metadata:
   author: "theasintota"
-  version: "1.0"
+  version: "1.1"
 ---
 
 # PR Content Generator
@@ -53,9 +53,9 @@ DO NOT apply this skill for:
 
 | Keywords in Messages | Required Action |
 |----------------------|-----------------|
-| "migración", "alembic", "schema", "tabla" | Mark: requires database migration |
-| "dependencia", "poetry", "pip install", "requirements", "pyproject" | Mark: requires package updates |
-| "variable de entorno", "env", "configuración", "settings" | Mark: requires environment variables (specify which ones) |
+| "migración", "schema", "tabla" | Mark: requires database migration |
+| "dependencia", "npm", "npm install", "npm ci", "package.json", "package-lock.json", "devDependencies" | Mark: requires package updates |
+| "variable de entorno", "VITE_", ".env", "configuración" | Mark: requires environment variables (specify which ones) |
 | No keywords detected | Mark: no additional action required |
 
 ## Execution Steps
