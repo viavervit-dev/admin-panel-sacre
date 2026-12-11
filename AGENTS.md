@@ -15,6 +15,13 @@
    - [3.5 Variables de Entorno](#35-variables-de-entorno)
    - [3.6 Imports](#36-imports)
    - [3.7 Verificación](#37-verificación)
+4. [Equipo de Subagentes](#4-equipo-de-subagentes)
+   - [4.1 Roles](#41-roles)
+   - [4.2 Orden canónico](#42-orden-canónico)
+   - [4.3 Reglas de armonía](#43-reglas-de-armonía)
+   - [4.4 Handoff de entrada](#44-handoff-de-entrada)
+   - [4.5 Output Contract](#45-output-contract)
+   - [4.6 Fallos y reintentos](#46-fallos-y-reintentos)
 
 ## 1. Stack tecnológico
 
@@ -323,3 +330,76 @@ npm run build  # tsc -b + vite build
 ```
 
 **Tests:** los archivos de prueba viven junto al código que prueban (`Componente.test.tsx`) y corren en jsdom con React Testing Library. Por ahora son smoke tests: comprueban que la app y sus piezas montan sin errores, no el comportamiento de negocio. La configuración global está en `src/test/setup.ts` y las variables de entorno de prueba se definen en `test.env` de `vite.config.ts`.
+
+## 4. Equipo de Subagentes
+
+El orquestador (agente principal, tipo `lead`) delega en subagentes especializados definidos en `.opencode/agent/`. Este capítulo es el contrato de equipo: el orquestador lo ejecuta y cada subagente lo recibe en sus instrucciones.
+
+### 4.1 Roles
+
+El equipo canónico tiene un solo orquestador y cinco especialistas. El orquestador (`lead`, definido en `.opencode/opencode.jsonc`) hace el mapeo de código en línea con `codegraph_explore`; no existen agentes explorador, genérico ni verificador separado.
+
+| Agente | Origen | Responsabilidad | Superficie de edición |
+|---|---|---|---|
+| `lead` | `.opencode/opencode.jsonc` | Orquestador senior: routing, handoffs, integración, git, interacción con el usuario | Según la tarea (inline) |
+| `ui` | `.opencode/agent/ui.md` | Maquetación + diseño de componentes (React, Tailwind v4, Motion) | `components/`, `shared/components`, `styles/`, `assets/` |
+| `integration` | `.opencode/agent/integration.md` | Endpoints, tipos, esquemas Zod, React Query, formularios | `api/`, `hooks/`, `pages/`, `index.ts`; wiring en `components/` |
+| `test` | `.opencode/agent/test.md` | Tests Vitest + RTL junto al código | `*.test.ts(x)`, `src/test/` |
+| `reviewer` | `.opencode/agent/reviewer.md` | Juez de práctica y regresión, ojos frescos; valida antes de entregar | Ninguna (solo lectura) |
+| `security` | `.opencode/agent/security.md` | Juez de brechas de seguridad, solo en ítems de riesgo | Ninguna (solo lectura) |
+
+Los permisos de edición están ENFORCED por la config de cada agente: si un trabajo cae fuera de la superficie del agente asignado, eso es un error de routing del orquestador, no un motivo para que el agente lo haga igual.
+
+### 4.2 Orden canónico
+
+Flujo estándar para una feature o cambio con código (el orquestador puede justificar saltos; un cambio sin código puede omitir pasos):
+
+1. **lead** mapea el código en línea (`codegraph_explore` primero, grep/read como fallback) cuando entender la tarea cuesta más de ~5 búsquedas.
+2. **integration** define el contrato de datos (api, hooks, tipos, schema de formulario) ANTES de la UI.
+3. **ui** construye los componentes consumiendo hooks y tipos reales.
+4. **test** escribe tests para lo construido.
+5. **reviewer** (y **security** en paralelo cuando hay ítems de alto riesgo, auth, secretos o visibilidad de datos) sobre el diff completo. Son solo lectura, no compiten entre sí.
+6. El orquestador integra hallazgos, aplica fixes (directamente o re-delegando), corre los 4 gates él mismo y presenta el resultado.
+
+### 4.3 Reglas de armonía
+
+1. **Estrella de un centro**: la única comunicación es subagente ↔ orquestador. Los subagentes no se hablan entre sí ni lanzan otros subagentes (profundidad 1, enforced con permiso `subagent: deny`).
+2. **Superficies disjuntas**: dos agentes editores nunca trabajan en paralelo sobre los mismos archivos. Dentro de una misma feature la secuencia es ordenada (integration → ui → test); el paralelismo solo se usa entre features distintas o con agentes de solo lectura.
+3. **Handoff completo obligatorio**: ningún subagente se lanza sin los cinco elementos de §4.4. Un handoff incompleto produce trabajo inventado.
+4. **Bloquear, no invadir**: si un agente necesita algo fuera de su superficie, lo reporta como `blocker` en su handoff de salida; el orquestador re-asigna. Nunca edita fuera de su scope.
+5. **Git solo del orquestador**: ningún subagente hace stage, commit ni push, ni comandos de git que modifiquen estado.
+6. **Interacción solo a través del orquestador**: los subagentes no le preguntan al usuario; las preguntas suben al orquestador, quien decide o pregunta al usuario (máximo una pregunta enfocada a la vez).
+7. **Gate final siempre del orquestador**: nada se entrega sin `npx tsc -b`, `npm run lint`, `npm test` y `npm run build` ejecutados por el orquestador después de integrar todos los cambios. Un "pasó" reportado sin salida observada no cuenta.
+8. **Roles delgados**: el conocimiento vivifica en `AGENTS.md` y en los skills; los prompts de agente solo definen rol, fronteras y contrato de salida. Reglas duplicadas entre agente y skill se corrigen a favor del skill/AGENTS.md.
+
+### 4.4 Handoff de entrada
+
+Cada delegación del orquestador a un subagente incluye, siempre:
+
+1. **Objetivo y por qué** — qué se busca y qué problema resuelve.
+2. **Criterios de aceptación** — citas textuales de strings del usuario cuando importan.
+3. **Superficie de edición exacta** — paths literales (o "solo lectura" para los jueces).
+4. **Contexto verificado** — archivos/símbolos relevantes, decisiones previas, convenciones aplicables. El subagente parte de contexto limpio: no adivina, recibe.
+5. **Comandos de validación** y **qué devolver** (referencia al Output Contract de su rol).
+
+A los jueces (`reviewer`, `security`) se les pasa además: el diff o su rango (`git diff <base>..HEAD`), el contrato de la tarea y los paths tocados.
+
+### 4.5 Output Contract
+
+Todo subagente devuelve un handoff de ~2k tokens máximo, con evidencia `path:line`, en esta estructura:
+
+1. `estado: done | blocked | questions`
+2. `cambios:` — paths afectados (o `ninguno`)
+3. `decisiones:` — puntos decididos, incluyendo alternativas descartadas
+4. `verificacion:` — comandos corridos con resultado real
+5. `blockers` / `questions:` — para el orquestador (nunca para el usuario)
+6. `riesgos:` — lo que queda abierto
+
+Los jueces usan su contrato propio (veredicto + gates/hallazgos + cobertura declarada, incluido lo que NO revisaron). Un handoff sin `verificacion` con salida real se considera incompleto.
+
+### 4.6 Fallos y reintentos
+
+- **Handoff incompleto o fuera de scope**: el orquestador lo rechaza y re-delega con brief corregido — máximo 1 reintento por unidad; al segundo fallo, el orquestador hace el trabajo inline.
+- **Juez y constructor discrepan**: decide el orquestador con evidencia propia (corre el gate, lee el código), nunca lanzando un tercer juez para desempatar.
+- **Bloqueador real descubierto en ejecución**: el agente termina su unidad hasta donde pueda, reporta el bloqueo, y el orquestador re-planifica; el agente nunca improvisa soluciones fuera de su superficie.
+- **Límites de los jueces**: `security` es frontend-only (backend = `INCONCLUSIVE`); `reviewer` declara qué no miró. El orquestador trata esas limitaciones declaradas como trabajo pendiente, no como aprobación.
