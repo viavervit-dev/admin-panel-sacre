@@ -112,6 +112,13 @@ else
   ok ".env ya existe"
 fi
 
+nota "Hooks de git"
+if git config core.hooksPath .githooks; then
+  ok "core.hooksPath → .githooks (validación del formato de commit en commit-msg)"
+else
+  aviso "no se pudo configurar core.hooksPath; corre 'git config core.hooksPath .githooks' a mano"
+fi
+
 nota "Verificación final (manual, una vez por máquina)"
 echo "  1. Abre una terminal nueva y ejecuta: opencode mcp list"
 echo "     Esperado: codegraph, context7 y engram conectados."

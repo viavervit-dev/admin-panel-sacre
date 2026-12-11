@@ -38,9 +38,9 @@ refactor(orders)!: generalización de `orders` y nuevo modelo de precios
 
 | Type | What it is | Examples |
 |------|------------|----------|
-| `feat` | Complete user-visible functionality, production-ready | `feat(usuarios): endpoint de creación de clientes (POST /customers)` |
-| `fix` | Complete bug fix, including all necessary changes | `fix(facturación): corrección de cálculo de IVA en productos exentos` |
-| `perf` | Complete optimization with measurable performance impact | `perf(reportes): optimización de consulta de ventas (60% más rápido)` |
+| `feat` | Complete user-visible functionality, production-ready | `feat(users): endpoint de creación de clientes (POST /customers)` |
+| `fix` | Complete bug fix, including all necessary changes | `fix(billing): corrección de cálculo de IVA en productos exentos` |
+| `perf` | Complete optimization with measurable performance impact | `perf(reports): optimización de consulta de ventas (60% más rápido)` |
 
 **DO NOT use** in intermediate commits (use `add`).
 
@@ -48,7 +48,7 @@ refactor(orders)!: generalización de `orders` y nuevo modelo de precios
 
 | Type | What it is | Examples |
 |------|------------|----------|
-| `add` | Building block that forms part of a larger feature/fix/perf | `add(clientes): modelo \`Customer\` con validaciones` |
+| `add` | Building block that forms part of a larger feature/fix/perf | `add(customers): modelo \`Customer\` con validaciones` |
 | `wip` | Temporary checkpoint to save incomplete work. Should not reach main branch | `wip: avance en formulario de registro` |
 
 ### Other types
@@ -58,7 +58,7 @@ refactor(orders)!: generalización de `orders` y nuevo modelo de precios
 | `docs` | Documentation, guides, README, comments | If it modifies code or behavior | `docs: actualización de \`README.md\` con instrucciones` |
 | `style` | Formatting: indentation, spaces, linter autofix | If format changes behavior | `style: aplicación de reglas de \`ESLint\`` |
 | `refactor` | Changes that don't alter observable functionality | If you introduce functionality or improve performance | `refactor(inventory): modularización de \`constants\`, \`dependencies\` y \`dto\`` |
-| `test` | Add, modify, or fix tests | If mocks change production logic | `test(servicios): tests para \`CustomerService\`` |
+| `test` | Add, modify, or fix tests | If mocks change production logic | `test(customers): tests para \`CustomerService\`` |
 | `chore` | Maintenance that doesn't affect production or tests | Dependencies that change behavior | `chore: actualización de \`ESLint\` a versión 9` |
 | `ci` | CI/CD pipeline configuration | If it modifies build tools or dependencies | `ci: workflow para tests en paralelo` |
 | `build` | Compilation system, packaging, artifact dependencies | CI only without modifying artifact | `build: actualización de \`React\` a versión 19` |
@@ -73,6 +73,7 @@ refactor(orders)!: generalización de `orders` y nuevo modelo de precios
 | Exact module name | Matches functional module or main domain | `quote_generator`, `settings`, `common` |
 | Domain granularity | Never internal folders or technical layers | ✅ `quote_generator` ❌ `routers`, `services` |
 | Format identical to code | Exact identifier from architecture | `quote_generator` (not `cotizaciones`) |
+| ASCII, sin acentos | El scope replica el nombre del directorio y el código está en inglés: no admite acentos ni `ñ` | `billing` (not `facturación`) |
 | No articles or prefixes | No "el", "la", or additional words | `quote_generator` (not `el-quote_generator`) |
 
 ### Multiple Modules

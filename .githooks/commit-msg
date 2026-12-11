@@ -1,0 +1,56 @@
+#!/bin/sh
+# Validación del formato de mensajes de commit del proyecto.
+# Reglas destiladas de .opencode/skills/create-commit + release.config.cjs.
+# Cero dependencias: git + POSIX. Activado por scripts/dev-setup.sh (core.hooksPath).
+# Escape intencional para casos excepcionales: git commit --no-verify.
+
+MSG_FILE="$1"
+HEADER=$(sed -n '1p' "$MSG_FILE")
+TYPES='feat|fix|perf|add|wip|docs|style|refactor|test|chore|ci|build|revert'
+
+# Commits nativos de git que no siguen la convención.
+case "$HEADER" in
+  Merge\ *|merge\ *|Revert\ \"*|fixup!*|squash!*) exit 0 ;;
+esac
+
+# El scope replica el nombre del directorio del proyecto: código en inglés, solo ASCII.
+if ! printf '%s' "$HEADER" | grep -Eq "^($TYPES)(\([a-z0-9]+([_-][a-z0-9]+)*\))?(!)?: .+$"; then
+  echo "✖ Formato de subject inválido: $HEADER"
+  echo "  Esperado: tipo(scope)?: descripción"
+  echo "  Tipos: $TYPES"
+  exit 1
+fi
+
+DESC=$(printf '%s' "$HEADER" | sed -E 's/^[^:]+: //')
+
+# Regla 4 de la skill: 72 máximos en la DESCRIPCIÓN (contando backticks), no en la línea completa.
+LEN=$(printf '%s' "$DESC" | wc -m | tr -d ' ')
+# shortcut: wc -m depende del locale UTF-8 del entorno; en C contaría bytes.
+# Si aparece un rechazo espurio por acentos, verificar LANG antes que el hook.
+if [ "$LEN" -gt 72 ]; then
+  echo "✖ La descripción mide $LEN caracteres (máximo 72)"
+  exit 1
+fi
+
+FIRST=$(printf '%s' "$DESC" | cut -c1)
+case "$FIRST" in
+  [A-ZÁÉÍÓÚÑ])
+    # Excepción de la skill: siglas (URL, API, DTO) pueden iniciar en mayúscula.
+    FIRSTW=$(printf '%s' "$DESC" | sed -E 's/[[:space:]].*//')
+    if printf '%s' "$FIRSTW" | grep -Eq '^[A-Z0-9][A-Z0-9./-]+$'; then
+      :
+    else
+      echo "✖ La descripción empieza en mayúscula (únicas excepciones: siglas o inicio con backticks): $DESC"
+      exit 1
+    fi
+    ;;
+esac
+
+case "$DESC" in
+  *.)
+    echo "✖ La descripción no debe terminar en punto: $DESC"
+    exit 1
+    ;;
+esac
+
+exit 0

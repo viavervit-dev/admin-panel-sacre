@@ -26,6 +26,8 @@ Todo commit, sin importar su prefijo, es leído por `pr-content-generator`, que 
 - **Squash `feat`/`fix`/`perf`**: subject y body son copy publicado para todo el equipo — impacto para quien usa el panel, sin rutas internas ni jerga de infraestructura. En tipos ocultos, la lista de archivos y tareas es bienvenida.
 - Un mensaje vago ("varios ajustes", "fix") degrada a la vez la PR, la nota de release y el historial: escribir bien cuesta segundos; no hacerlo obliga a releer el diff completo.
 
+El formato objetivo (prefijo, scope, 72 caracteres, minúscula inicial con excepción de siglas, sin punto final) se valida localmente con `.githooks/commit-msg`, activado por `scripts/dev-setup.sh`. Lo que el hook no puede chequear —frases nominales, español, cuerpo compacto— sigue siendo obligación de quien escribe el mensaje.
+
 ## Hard Rules
 
 1. **Spanish nominal phrase** (never imperative): describe WHAT the change is, not what to do
@@ -33,7 +35,7 @@ Todo commit, sin importar su prefijo, es leído por `pr-content-generator`, que 
 3. **No final period** in description
 4. **Maximum 72 characters** in description (counting backticks)
 5. **Backticks** for: libraries, functions, classes, paths, directories, endpoints
-6. **Scope** = exact functional module name (`quote_generator`), never technical layers (`routers`, `services`, `dto`). Mandatory in `feat`/`fix`/`perf`; optional in others
+6. **Scope** = exact functional module name (`quote_generator`), never technical layers (`routers`, `services`, `dto`). It replicates the directory name, and since code identifiers are in English, it is always ASCII: no accents or `ñ`. Mandatory in `feat`/`fix`/`perf`; optional in others
 7. **`feat`/`fix`/`perf`** reserved for squash merge with functional changes; if refactoring, maintenance, or other predominates, use appropriate type even in squash merge. Intermediate commits → `add`
 8. **ONLY staged changes**: run `git diff --cached` BEFORE proposing message. Ignore unstaged files. If there are relevant unstaged changes, mention it to user. If the staged diff answers more than one purpose, stop and hand off to `plan-commits` instead of drafting a message
 9. **Double `-m`**: `git commit -m '<subject>' -m '<body>'` with single quotes. Never single `-m` with embedded line breaks
