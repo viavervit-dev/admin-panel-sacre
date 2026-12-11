@@ -2,9 +2,9 @@
 
 /**
  * Script para descargar documentación OpenAPI completa sin truncar
- * Uso: node fetch-openapi.js <url> [output-file]
- * 
- * Ejemplo: node fetch-openapi.js http://127.0.0.1:8080/openapi.json
+ * Uso: node fetch-openapi.js [output-file]
+ *
+ * La URL de la documentación es la constante OPENAPI_URL (no se pasa como argumento).
  * Resultado: Crea openapi-docs.json en .opencode/skills/api-docs/
  */
 
@@ -13,6 +13,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import https from 'https';
 import http from 'http';
+
+// URL fija de la documentación del backend. Si el backend cambia de host,
+// puerto o ruta del spec, ajustar este valor es el único cambio necesario.
+const OPENAPI_URL = 'http://127.0.0.1:8080/openapi.json';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,23 +80,17 @@ async function fetchOpenAPI(url, outputFile = null) {
 
 // Ejecutar
 const args = process.argv.slice(2);
+const outputFile = args[0] || null;
 
-if (args.length === 0) {
-  console.error('❌ Error: URL requerida');
-  console.error('Uso: node fetch-openapi.js <url> [output-file]');
-  console.error('Ejemplo: node fetch-openapi.js http://127.0.0.1:8080/openapi.json');
-  process.exit(1);
-}
-
-const url = args[0];
-const outputFile = args[1] || null;
-
-fetchOpenAPI(url, outputFile)
+fetchOpenAPI(OPENAPI_URL, outputFile)
   .then((result) => {
     console.log(`\n📖 ${result.title} - ${result.endpoints} endpoints`);
     process.exit(0);
   })
   .catch((error) => {
     console.error(`\n❌ Error: ${error.message}`);
+    console.error(`No se pudo obtener la documentación en ${OPENAPI_URL}.`);
+    console.error('Verifica que el backend esté en ejecución; si la URL de la documentación cambió,');
+    console.error('ajusta la constante OPENAPI_URL en la cabecera de este script y vuelve a intentarlo.');
     process.exit(1);
   });
