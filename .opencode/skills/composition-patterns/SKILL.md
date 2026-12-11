@@ -1,6 +1,6 @@
 ---
-name: vercel-composition-patterns
-description: "Trigger: patrones composición React, React composition patterns, refactorizar componentes, refactor components, boolean props, props booleanas, librería componentes, component library, flexible components, componentes flexibles, compound components, componentes compuestos, render props, context providers, proveedores contexto, arquitectura componentes, component architecture, React 19 APIs. React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Includes React 19 API changes."
+name: composition-patterns
+description: "Use when React components accumulate boolean props, or when designing a flexible component API with compound components, context, or render props."
 license: MIT
 metadata:
   author: vercel

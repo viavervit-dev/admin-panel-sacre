@@ -1,6 +1,6 @@
 ---
 name: apple-design
-description: "Trigger: diseño Apple, Apple design, gestos, gestures, spring animations, animaciones resorte, drag/swipe/sheet, arrastrar/deslizar, momentum, inercia, interruptible transitions, transiciones interrumpibles, translucent materials, materiales translúcidos, typography, tipografía, reduced-motion, movimiento reducido. Apple's approach to interface design and fluid, physical motion for web. Gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum, interruptible transitions, translucent materials, typography."
+description: "Use when building gesture-driven or spring-based interfaces on the web: drag, swipe, sheets, momentum, translucent materials."
 ---
 
 # Apple Design
@@ -37,7 +37,7 @@ The moment lag appears, the feeling of directness "falls off a cliff." Response 
 /* Feedback lives on the press, and it's instant */
 .button:active {
   transform: scale(0.97);
-  transition: transform 100ms ease-out;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 ```
 
@@ -66,7 +66,7 @@ Every animation must be interruptible and redirectable at any moment. A user mus
 
 - **Never lock out input during a transition.**
 - **Always animate from the *presentation* (current) value, never the target value.** On interrupt, read the element's live on-screen transform and start the new animation from there. Starting from the logical/target value causes a visible jump.
-- **Avoid CSS transitions and `@keyframes` for anything gesture-driven** — they can't be smoothly grabbed and reversed mid-flight. Springs animate from the current value by default, which is exactly what interruption needs.
+- **Avoid CSS transitions and `@keyframes` for anything gesture-driven** — they can't be grabbed and reversed with velocity continuity mid-flight (springs capture pointer velocity; transitions restart their curve). Springs animate from the current value by default, which is exactly what interruption needs.
 - **When a gesture reverses, blend velocity — don't hard-cut it.** Replacing one animation with another at a reversal creates a velocity discontinuity, a "brick wall." Spring libraries that carry velocity through a re-target avoid it. (This is what iOS's *additive animations* do natively; on the web, choose a spring library that re-targets from the current velocity.)
 - **Decompose 2D motion into independent X and Y springs.** A single spring on a 2D distance desyncs when X and Y have different velocities.
 

@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: "Trigger: diseño, design, UI polish, pulir UI, componente, component, animación, animation, detalles invisibles, invisible details, hover states, estados hover, popover, tooltip, transiciones, transitions, clip-path, drag. Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, invisible details. Use for building/reviewing UI interactions and polish."
+description: "Use when building or polishing UI interactions: hover states, popovers, tooltips, transitions, and the small details that make an interface feel right."
 ---
 
 # Design Engineering
@@ -126,13 +126,15 @@ Is the element entering or exiting?
 
 | Element                  | Duration      |
 | ------------------------ | ------------- |
-| Button press feedback    | 100-160ms     |
+| Button press feedback    | 100–150ms (canonical press: 120ms) |
 | Tooltips, small popovers | 125-200ms     |
 | Dropdowns, selects       | 150-250ms     |
 | Modals, drawers          | 200-500ms     |
-| Marketing/explanatory    | Can be longer |
+| Marketing/explanatory (authored focal entrance) | ≤800ms |
 
 **Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. A faster-spinning spinner makes the app feel like it loads faster, even when the load time is identical.
+
+Canonical numbers: `../review-animations/STANDARDS.md`.
 
 ### Perceived performance
 
@@ -143,6 +145,24 @@ Speed in animation is not just about feeling snappy — it directly affects how 
 - **Instant tooltips** after the first one is open (skip delay + skip animation) make the whole toolbar feel faster
 
 The perception of speed matters as much as actual speed. Easing amplifies this: `ease-out` at 200ms _feels_ faster than `ease-in` at 200ms because the user sees immediate movement.
+
+### 5. Which tool to reach for
+
+Walk down; stop at the first that fits.
+
+| Need | Tool |
+| --- | --- |
+| Hover, press, color, a state toggle you control with a class or attribute | **CSS transition** |
+| Entry animation on mount, no JS state | **CSS `@starting-style`** |
+| Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (`transform`/`opacity` run on the compositor) |
+| Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
+| Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
+
+CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
+
+If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and read `../pick-ui-library/SKILL.md` to pick one. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
+
+Ready-to-build implementations of the recurring cases (button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag to dismiss) live in `references/recipes.md`. Start from the recipe, then adapt.
 
 ## Spring Animations
 
@@ -181,7 +201,7 @@ This works because the animation is **decorative** — it doesn't serve a functi
 **Apple's approach (recommended — easier to reason about):**
 
 ```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }
+{ type: "spring", duration: 0.4, bounce: 0 }
 ```
 
 **Traditional physics (more control):**
@@ -190,7 +210,9 @@ This works because the animation is **decorative** — it doesn't serve a functi
 { type: "spring", mass: 1, stiffness: 100, damping: 10 }
 ```
 
-Keep bounce subtle (0.1-0.3) when used. Avoid bounce in most UI contexts. Use it for drag-to-dismiss and playful interactions.
+Reserve bounce up to 0.2 for momentum-driven motion (drag-to-dismiss, flicks); 0 elsewhere in product UI.
+
+For the physics behind springs and gestures, `apple-design` is the authority; tool selection follows the ladder in §5.
 
 ### Interruptibility advantage
 
@@ -204,7 +226,7 @@ Add `transform: scale(0.97)` on `:active`. This gives instant feedback, making t
 
 ```css
 .button {
-  transition: transform 160ms var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 }
 
 .button:active {
@@ -218,7 +240,7 @@ This applies to any pressable element. The scale should be subtle (0.95-0.98).
 
 Nothing in the real world disappears and reappears completely. Elements animating from `scale(0)` look like they come out of nowhere.
 
-Start from `scale(0.9)` or higher, combined with opacity. Even a barely-visible initial scale makes the entrance feel more natural, like a balloon that has a visible shape even when deflated.
+Start from `scale(0.9–0.97)`, combined with opacity. Even a barely-visible initial scale makes the entrance feel more natural, like a balloon that has a visible shape even when deflated.
 
 ```css
 /* Bad */
@@ -270,7 +292,7 @@ Tooltips should delay before appearing to prevent accidental activation. But onc
 
 ### Use CSS transitions over keyframes for interruptible UI
 
-CSS transitions can be interrupted and retargeted mid-animation. Keyframes restart from zero. For any interaction that can be triggered rapidly (adding toasts, toggling states), transitions produce smoother results.
+CSS transitions can be interrupted and retargeted mid-animation. Keyframes restart from zero. For any interaction that can be triggered rapidly (adding toasts, toggling states), transitions produce smoother results. Reversing a transition mid-flight works but without velocity continuity — the animation restarts its curve from the current value; for grabbable, momentum-aware reversal use springs (`apple-design`).
 
 ```css
 /* Interruptible - good for UI */
@@ -299,7 +321,7 @@ Combine blur with scale-on-press (`scale(0.97)`) for a polished button state tra
 
 ```css
 .button {
-  transition: transform 160ms var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 }
 
 .button:active {
@@ -478,9 +500,9 @@ Instead of preventing upward drag entirely, allow it with increasing friction. I
 
 ## Performance Rules
 
-### Only animate transform and opacity
+### Animate transform and opacity by default
 
-These properties skip layout and paint, running on the GPU. Animating `padding`, `margin`, `height`, or `width` triggers all three rendering steps.
+These properties skip layout and paint, running on the GPU. Animating `padding`, `margin`, `height`, or `width` triggers all three rendering steps. Blur, `clip-path`, and measured height are documented exceptions (see `../review-animations/STANDARDS.md`) and need perf validation (`animation-performance`).
 
 ### CSS variables are inheritable
 

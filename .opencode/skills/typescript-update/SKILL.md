@@ -1,6 +1,6 @@
 ---
 name: typescript-update
-description: "Trigger: actualizar TypeScript, update TypeScript, actualizar versión TypeScript, upgrade TypeScript, nueva versión TypeScript, new TypeScript version, migrar TypeScript, migrate TypeScript. Guidance for updating to newer versions of TypeScript. Use when you need to upgrade TypeScript or as part of larger dependency update process."
+description: "Use when upgrading a project to a newer TypeScript version."
 ---
 
 <!-- prettier-ignore-start -->

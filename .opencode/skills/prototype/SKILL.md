@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Trigger: prototipo, prototype, versiones UI, UI versions, múltiples versiones, multiple versions, selector visual, visual picker, flip through, revisar en vivo, review live, promover, promote. Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right."
+description: "Use when the user wants several genuinely different versions of a UI piece to compare visually. Manual invocation only."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: typescript-publish-types
-description: "Trigger: publicar tipos TypeScript, publish TypeScript types, declaraciones TypeScript, TypeScript declarations, types/typings, agregar tipos, add types, ship .d.ts, Could not find declaration file, resolver tipos publicados, resolve published types. How to publish TypeScript declarations from npm package so consumers actually resolve them. Use when asked to add types/typings to package, ship .d.ts files, fix 'Could not find a declaration file for module', or make package's published types resolve correctly."
+description: "Use when a published package's types do not resolve for consumers, or when adding declaration files to a package."
 ---
 
 <!-- prettier-ignore-start -->

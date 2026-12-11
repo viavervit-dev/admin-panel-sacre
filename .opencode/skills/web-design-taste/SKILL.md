@@ -1,15 +1,6 @@
 ---
-name: design-taste-frontend
-description: "Trigger: diseño, design, anti-slop, landing page, página web, company site, sitio empresa, professional, profesional, figma, x.ai, restyle, rediseñar, polish, pulir, review, revisar, generic, genérico, AI-made, hecho con IA. Builds professional websites at figma.com/x.ai level: real photos, one system, browser-checked. Anti-slop, anti-generic. Use for build/design/review landing pages, company sites, or when page looks generic/AI-made."
-  product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
-  inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
-  a page looks generic, templated or "AI-made".
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: 'for f in ${CLAUDE_SKILL_DIR:+"$CLAUDE_SKILL_DIR/scripts/gate.mjs"} ${CLAUDE_PLUGIN_ROOT:+"$CLAUDE_PLUGIN_ROOT/scripts/gate.mjs" "$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/gate.mjs"} ${CLAUDE_PROJECT_DIR:+"$CLAUDE_PROJECT_DIR/.claude/skills/design-taste-frontend/scripts/gate.mjs" "$CLAUDE_PROJECT_DIR/.agents/skills/design-taste-frontend/scripts/gate.mjs"} ${HOME:+"$HOME/.claude/skills/design-taste-frontend/scripts/gate.mjs" "$HOME/.agents/skills/design-taste-frontend/scripts/gate.mjs"}; do if [ -f "$f" ]; then exec node "$f" --hook claude; fi; done; if [ -d .taste-skill ]; then printf "%s gate.mjs not found; CLAUDE_PLUGIN_ROOT=%s CLAUDE_PROJECT_DIR=%s HOME=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${CLAUDE_PLUGIN_ROOT-}" "${CLAUDE_PROJECT_DIR-}" "${HOME-}" > .taste-skill/gate-hook-missing.txt 2>/dev/null; fi; for d in .taste-skill */.taste-skill; do if [ -f "$d/build.json" ]; then echo "tasteskill gate: gate.mjs not found (CLAUDE_PLUGIN_ROOT=${CLAUDE_PLUGIN_ROOT-}); the build in $d is not checked" >&2; break; fi; done; exit 0'
-          timeout: 600
+name: web-design-taste
+description: "Use when building or redesigning a landing page or company site that must look professional and specific rather than templated or AI-made. Requires Node 22+ and a Chromium browser."
 ---
 
 # tasteskill 2.5
@@ -269,8 +260,9 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    ```
 
    Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three
-   rounds at most (in Claude Code it also runs when you finish; a stop before your first gate run is
-   no round, and to ask the user something after a block, just stop again). When the user tells you
+   rounds at most (OpenCode runs no hook for skills, so this manual run is the gate: never report a
+   page as done with it unrun; when the gate blocks and you must ask the user something, ask and
+   continue after the answer). When the user tells you
    to stop, or to ship the page as it is, run `gate.mjs --done "<what they said>"` (`GATE: DONE`)
    and report the open FAILs.
    `GATE: SETUP` (no page yet, a framework's source shell, a page that is not local): arm what a

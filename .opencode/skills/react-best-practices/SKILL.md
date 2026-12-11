@@ -1,6 +1,6 @@
 ---
-name: vercel-react-best-practices
-description: "Trigger: mejores prácticas React, React best practices, optimización React, React optimization, rendimiento React, React performance, Next.js, optimización Next.js, Next.js optimization, componentes React, React components, data fetching, obtención datos, bundle optimization, optimización bundle, performance improvements, mejoras rendimiento. React and Next.js performance optimization guidelines from Vercel Engineering. Use when writing, reviewing, or refactoring React/Next.js code for optimal performance patterns."
+name: react-best-practices
+description: "Use when writing, reviewing, or refactoring React or Next.js code for performance: rendering, data fetching, bundle size."
 license: MIT
 metadata:
   author: vercel

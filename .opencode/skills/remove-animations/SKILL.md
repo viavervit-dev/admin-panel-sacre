@@ -1,6 +1,6 @@
 ---
 name: remove-animations
-description: "Trigger: remover animaciones, remove animations, quitar animaciones, eliminar animaciones, sentir lento, feels slow, mucho movimiento, too much animation, over-animated, sobreanimado, reducir motion, tone down motion, qué animaciones quitar, what animations to remove. Find animations interface doesn't need and remove them: motion on keyboard actions, high-frequency surfaces, functional data, decoration with no purpose. Edits code to subtract only, never adds/retunes. Use when app 'feels slow', 'has too much animation', 'feels over-animated', wants to 'tone down motion'."
+description: "Use when the interface feels over-animated or slow and the user wants motion removed. Only subtracts motion; never adds or retunes it."
 ---
 
 # Removing Animations

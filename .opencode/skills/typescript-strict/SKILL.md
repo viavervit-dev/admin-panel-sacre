@@ -1,6 +1,6 @@
 ---
 name: typescript-strict
-description: "Trigger: modo estricto TypeScript, TypeScript strict mode, activar strict mode, enable strict mode, noImplicitAny, strictNullChecks, errores strict, strict errors, migrar a strict, migrate to strict, verificación tipos estricta, strict type checking. Enable TypeScript strict mode (strict, noImplicitAny, strictNullChecks, etc.) in project and fix resulting errors without weakening types, tests, or runtime behavior. Use when asked to 'enable strict mode', 'turn on TypeScript strict', 'fix strict errors', or migrate codebase to strict type checking."
+description: "Use when enabling TypeScript strict mode and fixing the resulting errors without weakening types or changing runtime behavior."
 ---
 
 <!-- prettier-ignore-start -->

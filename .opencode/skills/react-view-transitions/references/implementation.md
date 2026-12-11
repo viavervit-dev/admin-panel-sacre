@@ -2,7 +2,7 @@
 
 Follow these steps in order when adding view transitions to an app. Each step builds on the previous one.
 
-Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) and [Next.js guide](https://nextjs.org/docs/app/guides/view-transitions) for API behavior. This file focuses on audit order, integration decisions, and verification.
+Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) for API behavior — optionally the [Next.js guide](https://nextjs.org/docs/app/guides/view-transitions) too if the app runs on Next.js; on react-router v8 (`useNavigate`) every step below applies as written. This file focuses on audit order, integration decisions, and verification.
 
 ## Step 1: Audit the App
 
@@ -137,12 +137,12 @@ For every shared visual element identified in Step 1, add matching named `<ViewT
 ```jsx
 // On the source view (e.g., list/grid page)
 <ViewTransition name={`photo-${photo.id}`} share="morph" default="none">
-  <Image src={photo.src} ... />
+  <img src={photo.src} ... />
 </ViewTransition>
 
 // On the target view (e.g., detail page) — same name
 <ViewTransition name={`photo-${photo.id}`} share="morph">
-  <Image src={photo.src} ... />
+  <img src={photo.src} ... />
 </ViewTransition>
 ```
 
@@ -167,4 +167,4 @@ Walk through every row in the navigation map from Step 1 and confirm:
 
 If any path produces no animation or competing animations, use the symptom-driven [troubleshooting guide](troubleshooting.md).
 
-For Next.js-specific implementation steps (`transitionTypes` on `<Link>`, prefetch behavior, and same-route dynamic segments), see [nextjs.md](nextjs.md).
+If the app is on Next.js, see the official [Next.js View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) for the framework-specific additions (`transitionTypes` on `next/link`, prefetch behavior, and same-route dynamic segments); they are optional here — this repo's react-router v8 navigation is covered by the steps above.

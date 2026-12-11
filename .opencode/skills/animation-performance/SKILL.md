@@ -1,6 +1,6 @@
 ---
 name: animation-performance
-description: "Trigger: rendimiento animación, animation performance, frames, fotogramas, janky, lento, choppy, stutters, drops frames, will-change, GPU, compositor, main thread, hilo principal. Keep web animations inside frame budget: composite-only properties, off main thread, find dropped frames cause. Use when animation is janky, choppy, stutters, drops frames; choosing property to animate; CSS vs JS animation performance; will-change or GPU layers."
+description: "Use when animation stutters, drops frames, or feels janky, or when choosing which CSS property to animate so it stays off the main thread."
 ---
 
 # Animation Performance
@@ -13,7 +13,7 @@ When this skill is first invoked without a specific question, respond only with:
 
 Do not provide any other information until the user asks a question.
 
-A diagnostic skill. It does ONE thing: make motion land every frame. It does not pick easing or duration (that's `animate`), judge whether the motion should exist (that's `review-animations`), or handle React Native's threads (that's `animate-expo`). The question here is never "does it look right?" but "does each frame finish in time?".
+A diagnostic skill. It does ONE thing: make motion land every frame. It does not pick easing or duration (that's `emil-design-eng`), judge whether the motion should exist (that's `review-animations`), or handle gesture and spring physics (that's `apple-design`). The question here is never "does it look right?" but "does each frame finish in time?".
 
 ## Why This Matters
 

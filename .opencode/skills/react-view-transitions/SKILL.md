@@ -1,6 +1,6 @@
 ---
-name: vercel-react-view-transitions
-description: "Trigger: transiciones vista React, React view transitions, ViewTransition, transiciones página, page transitions, animar cambios ruta, animate route changes, shared element animations, animaciones elementos compartidos, animar enter/exit, animate enter/exit, reordenar lista, list reorder, animaciones direccionales, directional animations, forward/back navigation, Next.js view transitions. Guide for implementing smooth, native-feeling animations using React's View Transition API. Use when user wants to add page transitions, animate route changes, create shared element animations, or integrate view transitions in Next.js."
+name: react-view-transitions
+description: "Use when adding page transitions, route animations, or shared-element animations in React with the View Transition API."
 license: MIT
 metadata:
   author: vercel
@@ -15,7 +15,7 @@ Animate between UI states using the browser's native `document.startViewTransiti
 
 Every `<ViewTransition>` should communicate a spatial relationship or continuity. If you can't articulate what it communicates, don't add it.
 
-Implement **all** applicable patterns from this list, in this order:
+Implement **all** applicable patterns from this list, in this order — on every surface that passes the frequency gate (see below):
 
 | Priority | Pattern | What it communicates |
 |----------|---------|---------------------|
@@ -25,7 +25,7 @@ Implement **all** applicable patterns from this list, in this order:
 | 4 | **State change** (`enter`/`exit`) | "Something appeared/disappeared" |
 | 5 | **Route change** (page-level) | "Going to a new place" |
 
-This is an implementation order, not a "pick one" list. Implement every pattern that fits the app. Only skip a pattern if the app has no use case for it.
+This is an implementation order, not a "pick one" list. Implement every pattern that fits the app. Only skip a pattern if the app has no use case for it. **Frequency gate (from `remove-animations`):** surfaces the user crosses 100+ times a day — core navigation, tab switches, list rows, in-app route changes — get no view transition at all; they stay instant. The implement-all mandate applies in full to every surface below that frequency.
 
 ### Choosing Animation Style
 
@@ -206,7 +206,7 @@ Same `name` on two VTs — one unmounting, one mounting — creates a shared ele
 
 - Only one VT with a given `name` can be mounted at a time — use unique names (`photo-${id}`). Watch for reusable components: if a component with a named VT is rendered in both a modal/popover *and* a page, both mount simultaneously and break the morph. Either make the name conditional (via a prop) or move the named VT out of the shared component into the specific consumer.
 - `share` takes precedence over `enter`/`exit`. Think through each navigation path: when no matching pair forms (e.g., the target page doesn't have the same name), `enter`/`exit` fires instead. Consider whether the element needs a fallback animation for those paths.
-- Two ways a wired-up morph silently never fires: (1) `default="none"` with no explicit `share` prop — share resolves to none; (2) type-keyed `share` where the navigation never adds the type — a plain link click resolves the map's `default`. Every link that should morph must add the type (`transitionTypes` on `next/link`, or `addTransitionType`).
+- Two ways a wired-up morph silently never fires: (1) `default="none"` with no explicit `share` prop — share resolves to none; (2) type-keyed `share` where the navigation never adds the type — a plain link click resolves the map's `default`. Every link that should morph must add the type. In this repo that is react-router v8 typed navigation: call `addTransitionType` then `useNavigate`/`<Link>` inside `startTransition` (see [references/implementation.md](references/implementation.md), Step 4). `transitionTypes` on `next/link` is the Next.js equivalent (see the official Next.js View Transitions guide).
 - Never use a fade-out exit on pages with shared morphs — use a directional slide instead.
 
 ---
@@ -242,9 +242,9 @@ Shared elements and list identity are independent concerns — don't confuse one
 ```jsx
 {items.map(item => (
   <ViewTransition key={item.id}>                                      {/* list identity */}
-    <Link href={`/items/${item.id}`}>
+    <Link to={`/items/${item.id}`}>
       <ViewTransition name={`item-image-${item.id}`} share="morph">   {/* shared element */}
-        <Image src={item.image} />
+        <img src={item.image} />
       </ViewTransition>
       <p>{item.name}</p>
     </Link>
@@ -309,13 +309,13 @@ When a parent VT mounts/unmounts **as one unit** with nested VTs inside it, the 
 
 ## Next.js Integration
 
-For Next.js integration (`transitionTypes` on `next/link` and `useRouter`, App Router patterns, Server Components), see [references/nextjs.md](references/nextjs.md).
+This repo routes with react-router v8 — typed navigation is `addTransitionType` then `useNavigate`/`<Link>` inside `startTransition` (see [references/implementation.md](references/implementation.md), Step 4). For Next.js integration (`transitionTypes` on `next/link` and `useRouter`, App Router patterns, Server Components), see the official [Next.js View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) — this skill covers the react-router v8 path.
 
 ---
 
 ## Accessibility
 
-Always add the reduced motion CSS from [references/css-recipes.md](references/css-recipes.md#reduced-motion) to your global stylesheet.
+Always add the reduced motion CSS from [references/css-recipes.md](references/css-recipes.md#reduced-motion) to your global stylesheet. Under `prefers-reduced-motion: reduce`, view transitions must be gentler, not zero: remove the movement (`transform`, `translate`, `clip-path`) while keeping short opacity fades (≤200ms). Never kill transitions with an `animation-duration` of `0s` — that kills the fade too. Canonical rule: `review-animations/STANDARDS.md`.
 
 ---
 
@@ -325,8 +325,3 @@ Always add the reduced motion CSS from [references/css-recipes.md](references/cs
 - **[references/patterns.md](references/patterns.md)** — Patterns, animation timing, and events API.
 - **[references/troubleshooting.md](references/troubleshooting.md)** — Symptom-driven debugging and runtime limitations.
 - **[references/css-recipes.md](references/css-recipes.md)** — Ready-to-use CSS animation recipes.
-- **[references/nextjs.md](references/nextjs.md)** — Next.js App Router patterns and Server Component details.
-
-## Full Compiled Document
-
-For the complete guide with all reference files expanded: `AGENTS.md`

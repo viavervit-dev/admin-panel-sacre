@@ -1,6 +1,6 @@
 ---
 name: animation-vocabulary
-description: "Trigger: vocabulario animación, animation vocabulary, qué se llama, what's it called, efecto motion, motion effect, pop in, rubber-banding, nombre animación, animation name. Reverse-lookup glossary: vague animation description → exact term. Use when user asks 'what's it called when...' or describes motion effect without knowing name. For naming effects, not designing/building."
+description: "Use when the user describes a motion effect without knowing its name and asks what it is called."
 ---
 
 # Animation Vocabulary

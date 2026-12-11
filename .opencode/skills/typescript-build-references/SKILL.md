@@ -1,6 +1,6 @@
 ---
 name: typescript-build-references
-description: "Trigger: referencias proyecto TypeScript, TypeScript project references, compilación incremental, incremental builds, tsc -b, tsc --build, composite, tsconfigs estilo solución, solution-style tsconfigs, emisión declaraciones, declaration emission, .d.ts files, isolatedDeclarations, modo build, build mode, monorepo TypeScript. Guidance for configuring TypeScript project references and incremental builds and declaration emission with isolatedDeclarations in existing repo or monorepo. Use when asked to add project references, build mode, incremental builds, declaration files, or isolated declarations."
+description: "Use when adding TypeScript project references or incremental builds to an existing repo or monorepo."
 ---
 
 <!-- prettier-ignore-start -->

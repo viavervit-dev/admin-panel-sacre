@@ -1,6 +1,6 @@
 ---
 name: break-ui
-description: "Trigger: romper UI, break UI, stress-test, probar límites, worst case, peor caso, edge cases, casos extremos, datos extremos, extreme data, long names, nombres largos, unbreakable emails, emails irrompibles, missing fields, campos faltantes, huge counts, conteos grandes, zero items, cero items. Break UI with worst-case data: long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers. Report everything that broke with fixes."
+description: "Use when stress-testing a UI with worst-case data: long names, unbreakable strings, missing fields, huge counts, empty lists."
 ---
 
 # Breaking UI

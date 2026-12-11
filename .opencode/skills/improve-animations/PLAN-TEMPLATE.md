@@ -68,5 +68,5 @@ imitate (token names, file placement, prop patterns):
 ## Notes for the plan author
 
 - One plan per finding. If two findings share every file and the same fix pattern (e.g. the same easing token swap across components), they may merge into one plan.
-- Pull every value from [AUDIT.md](AUDIT.md) — never approximate from memory.
+- Pull every value from the canonical tables in [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md) (the audit lens and per-category findings live in [AUDIT.md](AUDIT.md)) — never approximate from memory.
 - The feel check is not optional. Motion can be mechanically correct and still feel wrong; give the executor (or the human reviewing the executor's diff) concrete things to watch for in slow motion.

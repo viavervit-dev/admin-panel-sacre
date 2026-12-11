@@ -2,6 +2,10 @@
 
 The precise values, curves, and rules behind the review. Cite these in findings instead of approximating. Distilled from Emil Kowalski's design engineering philosophy.
 
+## Canonical values
+
+This file is the single source of truth for the numbers below — press feedback, easing tokens, spring defaults, scale floors, duration budgets, exit and reduced-motion behavior. The other animation skills (`review-animations`, `improve-animations`, `find-animation-opportunities`) reference it instead of restating these tables.
+
 ## Should it animate? (frequency table)
 
 | Frequency | Decision |
@@ -26,6 +30,8 @@ Decision order:
 
 **Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
 
+**Exits** play faster than their entrances and in the same direction. One sanctioned exception to the rule above: when reversing a keyframe with `animation-direction: reverse`, the reverse keyframe specifies `ease-in` — reversed, the effective curve is `ease-out`, so it is compliant, not a violation.
+
 Built-in CSS easings are too weak. Use strong custom curves:
 
 ```css
@@ -40,13 +46,14 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
 
 | Element | Duration |
 | --- | --- |
-| Button press feedback | 100–160ms |
+| Button press feedback | 120ms |
 | Tooltips, small popovers | 125–200ms |
 | Dropdowns, selects | 150–250ms |
 | Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
+| View-transition move / morph | ≤500ms |
+| Authored focal entrance (marketing, onboarding) | ≤800ms |
 
-**Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
+**Rule: UI animations stay under 300ms. The named exceptions are modals, drawers, sheets, and toasts; view-transition move/morph; and deliberately authored focal entrances** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion; view-transition move/morph up to 500ms; authored focal entrances up to 800ms). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
 
 ## Physicality
 
@@ -56,21 +63,21 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
   .popover { transform-origin: var(--transform-origin); } /* Base UI */
   ```
   **Modals are exempt** — they appear centered in the viewport, keep `transform-origin: center`.
-- **Button press feedback.** `transform: scale(0.97)` on `:active`, `transition: transform 160ms var(--ease-out)`. Subtle (0.95–0.98). Applies to any pressable element.
+- **Button press feedback.** `transform: scale(0.97)` on `:active`, `transition: transform 120ms var(--ease-out)`. Subtle (0.95–0.98). Applies to any pressable element.
 
 ## Springs
 
 Feel natural because they simulate physics; no fixed duration — they settle on parameters. Use for: drag with momentum, "alive" elements (Dynamic Island), interruptible gestures, decorative mouse-tracking.
 
 ```js
-// Apple-style (easier to reason about) — recommended
-{ type: "spring", duration: 0.5, bounce: 0.2 }
+// Default spring for UI — settle cleanly, no overshoot
+{ type: "spring", duration: 0.4, bounce: 0 }
 
 // Traditional physics (more control)
 { type: "spring", mass: 1, stiffness: 100, damping: 10 }
 ```
 
-Keep bounce subtle (0.1–0.3); avoid bounce in most UI — reserve for drag-to-dismiss and playful interactions. Springs maintain velocity when interrupted (keyframes restart from zero), so they're ideal for gestures users may reverse mid-motion.
+Default to `bounce: 0`; bounce up to 0.2 is reserved for momentum-driven or physical interactions (drag-to-dismiss, playful surfaces) — avoid visible bounce in most UI. Springs maintain velocity when interrupted (keyframes restart from zero), so they're ideal for gestures users may reverse mid-motion. For gesture and spring physics see `apple-design`; for tool selection see `emil-design-eng`'s ladder.
 
 Mouse interactions: interpolate with `useSpring` rather than tying value directly to mouse position (direct = artificial, no momentum). Only do this when the motion is decorative.
 
@@ -109,7 +116,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Performance
 
-- **Prefer `transform` and `opacity`** — they skip layout/paint and run on the GPU; `clip-path` and measured height (accordions) are the documented exceptions. `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
+- **Prefer `transform` and `opacity`** — they skip layout/paint and run on the GPU; `blur`, `clip-path` and measured height (accordions) are the documented exceptions, and each requires perf validation (see the `animation-performance` skill). `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
   ```js
   element.style.setProperty('--swipe-amount', `${d}px`); // bad: recalc on all children
@@ -174,7 +181,7 @@ const reduce = useReducedMotion();
 const closedX = reduce ? 0 : '-100%';
 ```
 
-Reduced motion means fewer and gentler animations, not zero — keep transitions that aid comprehension, remove movement/position changes.
+Reduced motion means gentler, not zero — remove movement (`transform`/`clip-path`/`translate`), keep opacity fades ≤200ms and any transition that aids comprehension. **Never `animation-duration: 0s`** — that kills the fade too.
 
 ## Debugging (recommend in reviews when feel is uncertain)
 

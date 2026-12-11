@@ -1,6 +1,6 @@
 ---
 name: fix-layout-shift
-description: "Trigger: layout shift, cambio layout, desplazamiento layout, CLS, contenido salta, content jumps, botones mueven, buttons move, texto cambia ancho, text changes width, flicker, parpadeo, janky loading, carga lenta, slow loading. Find/fix every layout shift: content jumps when fonts/images/data arrive, buttons move before click, text changes width, shifts after interaction. Loads pages on slow connection, records shifts with elements moved, fixes cause not symptom, records before/after video. Use for layout shift, CLS, jumping/jumpy content, janky loading, flicker on load."
+description: "Use when content jumps while loading, buttons move before a click, or CLS is suspected. Finds and fixes the cause of each shift, not the symptom."
 ---
 
 # Fixing Layout Shift

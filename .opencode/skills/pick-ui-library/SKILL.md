@@ -1,6 +1,6 @@
 ---
 name: pick-ui-library
-description: "Trigger: elegir librería UI, pick UI library, qué librería usar, which library to use, primitivos, primitives, toasts, drawers, command menus, OTP, números, numbers, gráficas, charts, virtualización, virtualization, drag and drop, arrastrar y soltar, estado, state, estilizado, styling. Pick the library for a frontend task from a curated list: primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling."
+description: "Use when choosing a frontend library for a specific need: primitives, toasts, charts, virtualization, drag and drop, styling. Manual invocation only."
 disable-model-invocation: true
 ---
 

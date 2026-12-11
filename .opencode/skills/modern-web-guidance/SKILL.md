@@ -1,6 +1,6 @@
 ---
 name: modern-web-guidance
-description: "Trigger: HTML, CSS, JS cliente, client JS, modal, diálogo, dialog, tabla, table, modo oscuro, dark mode, form, formulario, validación, validation, a11y, accesibilidad, accessibility, animación, animation, scroll, container query, view transition, select, imagen, image, CWV, sanitize, sanitización, fecha, date. Modern web practices via CLI. No backend/infra."
+description: "Use before implementing web UI, CSS, or client-side JS that depends on a browser API or platform pattern: dialogs, forms, validation, dates, sanitization, scroll, dark mode."
 license: Apache-2.0
 metadata:
   author: gentle-ai

@@ -1,6 +1,6 @@
 ---
 name: typescript-report-issue
-description: "Trigger: reportar problema TypeScript, report TypeScript issue, problema TypeScript, TypeScript issue, bug TypeScript, error TypeScript, reportar bug, report bug. Invoke with `/typescript-report-issue`. Skill Version 1.0"
+description: "Use when reporting a TypeScript compiler bug upstream. Manual invocation only."
 disable-model-invocation: true
 ---
 

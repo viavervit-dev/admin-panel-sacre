@@ -1,6 +1,6 @@
 ---
 name: typescript-project-setup
-description: "Trigger: configurar proyecto TypeScript, setup TypeScript project, crear proyecto TypeScript, create TypeScript project, inicializar TypeScript, initialize TypeScript, tsconfig, configuración TypeScript, TypeScript configuration. How to set up a new TypeScript project."
+description: "Use when setting up TypeScript in a new repository or creating its tsconfig.json."
 ---
 
 <!-- prettier-ignore-start -->

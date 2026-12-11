@@ -1,15 +1,17 @@
 ---
 name: create-commit
-description: "Trigger: commit, git commit, mensaje de commit, conventional commit, squash merge, crear commit. Estandariza mensajes de commit con frase nominal en español y reglas del proyecto."
+description: "Use when creating or rewriting a commit message. Not for git log, tags, or releases."
 license: Apache-2.0
 metadata:
   author: "theasintota"
-  version: "2.0"
+  version: "2.1"
 ---
 
 ## Activation Contract
 
 Apply when creating, rewriting, or editing commits (intermediate or squash merge). NOT for git log, tags, or releases.
+
+**Split first.** The plan always wins over the message. If the staged set — or the change about to be staged — spans more than one deliverable work unit, do not draft a message yet: apply `plan-commits` at `.opencode/skills/plan-commits/SKILL.md` to fix boundaries and order, then return here per unit. A message cannot repair a bad boundary.
 
 ## Critical Output Rule
 
@@ -24,7 +26,7 @@ Apply when creating, rewriting, or editing commits (intermediate or squash merge
 5. **Backticks** for: libraries, functions, classes, paths, directories, endpoints
 6. **Scope** = exact functional module name (`quote_generator`), never technical layers (`routers`, `services`, `dto`). Mandatory in `feat`/`fix`/`perf`; optional in others
 7. **`feat`/`fix`/`perf`** reserved for squash merge with functional changes; if refactoring, maintenance, or other predominates, use appropriate type even in squash merge. Intermediate commits → `add`
-8. **ONLY staged changes**: run `git diff --cached` BEFORE proposing message. Ignore unstaged files. If there are relevant unstaged changes, mention it to user
+8. **ONLY staged changes**: run `git diff --cached` BEFORE proposing message. Ignore unstaged files. If there are relevant unstaged changes, mention it to user. If the staged diff answers more than one purpose, stop and hand off to `plan-commits` instead of drafting a message
 9. **Double `-m`**: `git commit -m '<subject>' -m '<body>'` with single quotes. Never single `-m` with embedded line breaks
 10. **Compact body**: one brief paragraph (2-4 sentences) or paragraph + lists. Never multiple paragraphs without list between them. Don't list technical layers; organize around what the change achieves. Don't insert line breaks mid-sentence
 11. **HARD STOP**: show complete message and ask "¿Ejecuto este commit?" BEFORE executing. Never execute without explicit user confirmation

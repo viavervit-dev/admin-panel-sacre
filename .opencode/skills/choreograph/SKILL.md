@@ -1,6 +1,6 @@
 ---
 name: choreograph
-description: "Trigger: coreografiar, choreograph, coreografía, choreography, elementos animados juntos, elements animate together, stagger, escalonado, secuencia, sequence, uno tras otro, one after another, crossfade, hero entrance, entrada heroica, multi-step, multi-paso, useAnimate, mecánico, mechanical, muy movimiento, too much going on, lento abrir, slow to open. Coordinate several elements that animate together: what moves, order, overlap, what stays still. Staggered lists, hero entrances, view swaps, multi-step flows, morphs."
+description: "Use when several elements must animate together: staggered lists, hero entrances, view swaps, multi-step sequences."
 ---
 
 # Choreographing Motion
@@ -13,7 +13,7 @@ When this skill is first invoked without a specific question, respond only with:
 
 Do not provide any other information until the user asks a question.
 
-This skill handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `animate`. Whether something should animate at all is `find-animation-opportunities` or `remove-animations`. Once two or more things move in response to the same event, the decisions here apply.
+This skill handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `emil-design-eng`. Whether something should animate at all is `find-animation-opportunities` or `remove-animations`. Once two or more things move in response to the same event, the decisions here apply.
 
 ## Operating Posture
 
@@ -67,7 +67,7 @@ Then a fifth option that isn't a timing at all:
 
 - **An element that leaves must stop taking up space immediately.** Take it out of the layout at the moment of removal, so its siblings slide into the gap *while* it fades. Without that, the gap only closes after the exit finishes. Both movements are smooth, but the pause between them makes the whole interaction feel slow. In Motion this is `AnimatePresence mode="popLayout"`. Without a library, set the exiting element to `position: absolute` at its current position before animating it out.
 - **Swapping views in the same container is a crossfade, so the old view exits while the new one enters.** That means `popLayout` again, not the default `sync` mode, which keeps the exiting view in the layout so both stack until the exit finishes.
-- **Sub-animations of one component share a timing family**, so the component reads as a single entity. If a drawer opens in 500ms and then resizes in 200ms, it reads as two different objects. Bring both down to one duration. Inner animations can have a *lighter* curve than the container (for example, a slower content fade so the swap is visible). They must stay in the same easing family, though: an `ease-in-out` body inside an `ease-out` container feels out of sync. Use `MotionConfig` (or one shared CSS custom property) to set the family once.
+- **Sub-animations of one component share a timing family**, so the component reads as a single entity. If a drawer opens in 500ms and then resizes in 200ms, it reads as two different objects. Bring both down to one duration (when a container's height varies widely, derive the fade from it with the clamp below). Inner animations can have a *lighter* curve than the container (for example, a slower content fade so the swap is visible). They must stay in the same easing family, though: an `ease-in-out` body inside an `ease-out` container feels out of sync. Use `MotionConfig` (or one shared CSS custom property) to set the family once.
 
 ### Overlap: the stagger
 
@@ -108,7 +108,7 @@ Fixed timing is wrong when the size of the change varies:
 - **Direction follows the user's mental model.** Forward moves content to the left (new content enters from the right). Back moves it to the right. If Next and Back slide the same way, the motion contradicts the action. Content switching between sibling menus enters from the side of the trigger the user came from.
 - **Exits read state when they start, so pass the direction through `custom`** on both `AnimatePresence` and the child. Otherwise the leaving element animates with the old direction.
 - **Exits are simultaneous, shorter and simpler.** Don't reverse-stagger items out when something closes. The user has already decided to leave, so everything goes at once.
-- **An exit matches its entry.** Something that slid in from the right leaves toward the right on close. It doesn't just fade.
+- **An exit matches its entry's direction — and is faster.** Something that slid in from the right leaves toward the right on close. It doesn't just fade.
 
 ## Interruption
 

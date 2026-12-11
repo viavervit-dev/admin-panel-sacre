@@ -1,6 +1,6 @@
 ---
 name: find-animation-opportunities
-description: "Trigger: oportunidades animación, animation opportunities, qué animar, what to animate, dónde animar, where to animate, sentir más vivo, feel more alive, mejorar sensación, improve feel. Search codebase/UI for places that don't animate but should, reject what shouldn't. Read-only; proposes motion with exact values, doesn't implement. Use when user asks 'what could be animated here?' or wants to 'make this feel more alive'. For fixing existing animations, use improve-animations or review-animations."
+description: "Use when the user asks where the interface should animate, or wants it to feel more alive. Read-only: proposes motion with exact values, does not implement it."
 ---
 
 # Finding Animation Opportunities
@@ -14,6 +14,8 @@ When this skill is first invoked without a specific question, respond only with:
 Do not provide any other information until the user asks a question.
 
 A search skill. It does ONE thing: sweep an interface for moments that would genuinely benefit from motion, and propose a precise recipe for each. It does not review existing animations (that's `review-animations`), audit and plan fixes for them (that's `improve-animations`), or write the implementation itself.
+
+**Normative values live in [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md) — the canonical tables (frequency, durations, easing tokens, springs); this file adds the opportunity-finding lens.** Pull exact values from there, never approximate.
 
 ## Operating Posture
 
@@ -34,12 +36,7 @@ Every candidate must survive all four questions, in order. Record the answer —
 
 ### 1. Frequency — how often will a user see this?
 
-| Frequency | Verdict |
-| --- | --- |
-| 100+ times/day (keyboard shortcuts, command palette, core navigation) | **Reject. No animation. Ever.** |
-| Tens of times/day (hover states, list navigation, frequent toggles) | Reject, or suggest only near-imperceptible motion (fast, subtle) |
-| Occasional (modals, drawers, toasts, settings) | Eligible — standard animation |
-| Rare / first-time (onboarding, empty states, success, celebration) | Eligible — this is where the delight budget lives |
+Tier the candidate against the canonical frequency table in `../review-animations/STANDARDS.md` ("Should it animate?") — the verdicts map directly: 100+/day (keyboard shortcuts, command palette, core navigation) → **reject, no animation, ever**; tens/day (hover states, list navigation, frequent toggles) → reject, or suggest only near-imperceptible motion (fast, subtle); occasional (modals, drawers, toasts, settings) → eligible, standard animation; rare / first-time (onboarding, empty states, success, celebration) → eligible, this is where the delight budget lives.
 
 Keyboard-initiated actions (command palettes, shortcuts, focus jumps) are a disqualifier, not a judgment call — repeated hundreds of times a day, animation makes them feel slow, delayed, and disconnected. Raycast has no open/close animation; that is the optimal experience.
 
@@ -58,15 +55,7 @@ The answer must be one of these, named explicitly:
 
 ### 3. Speed — can it stay inside budget?
 
-The suggestion must work within the standard budgets (UI under 300ms; modals, drawers, sheets, and toasts are the documented exceptions):
-
-| Element | Duration |
-| --- | --- |
-| Press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
+The suggestion must work within the canonical budgets in `../review-animations/STANDARDS.md` (Duration) — UI under 300ms, with the named exceptions listed there (modals, drawers, sheets, and toasts; view-transition move/morph; deliberately authored focal entrances for marketing/onboarding) — including the per-element table from press feedback up to drawers.
 
 If the moment only "works" as a slow, showy animation, it fails the gate.
 
@@ -79,11 +68,11 @@ Decoration on functional, information-dense UI hinders. A decorative mouse-track
 Sweep for these seams — each is a known class of genuine opportunity:
 
 **Feedback gaps**
-- Pressable elements with no `:active` state → `transform: scale(0.97)` with `transition: transform 160ms var(--ease-out)` (subtle: 0.95–0.98)
+- Pressable elements with no `:active` state → `transform: scale(0.97)` with `transition: transform 120ms var(--ease-out)` (subtle: 0.95–0.98)
 - Destructive actions confirmed with a plain click where a hold-to-confirm fill would prevent slips → `clip-path: inset(0 100% 0 0)` overlay, 2s linear on press, 200ms `var(--ease-out)` snap-back on release
 
 **Teleporting state**
-- Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → fade/scale entrances from `scale(0.95–0.97)` + `opacity: 0`, `ease-out`, never `scale(0)`; `@starting-style` for entry without JS
+- Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → fade/scale entrances from `scale(0.9–0.97)` + `opacity: 0`, `ease-out`, never `scale(0)`; `@starting-style` for entry without JS
 - Accordions/collapses that snap open → height + opacity transition
 - List items added/removed with no bridge (and the list isn't high-frequency) → enter/exit transitions; CSS transitions, not keyframes, so rapid triggers retarget smoothly
 
@@ -94,7 +83,7 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see `../choreograph/SKILL.md`); decorative, must never block interaction
 
 **Gesture seams**
-- Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3), velocity-based dismissal (`Math.abs(distance)/elapsedMs > ~0.11`), rubber-banding at boundaries instead of hard stops
+- Draggable/swipeable elements that snap with no physics → springs (default config and bounce ceiling: STANDARDS.md, Springs; gesture physics: see `apple-design`), velocity-based dismissal (threshold: STANDARDS.md, Gestures & drag), rubber-banding at boundaries instead of hard stops
 
 **The delight budget**
 - Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places bounce, stagger generosity, or a longer beat are welcome.
@@ -117,9 +106,9 @@ One row per surviving suggestion, ordered by leverage:
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; translateY(100%)` → settled, `transition: 400ms ease`, exit same edge |
-| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms var(--ease-out)` — subtle enough for the frequency tier |
+| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 120ms var(--ease-out)` — subtle enough for the frequency tier |
 
-Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from these tokens (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
+Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from the canonical easing tokens and duration table in `../review-animations/STANDARDS.md`, never approximated. Prefer `transform` and `opacity`; `blur` (crossfade masking), `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions and need perf validation (see the `animation-performance` skill); include reduced-motion handling (gentler, not zero — keep opacity fades ≤200ms, never `animation-duration: 0s`) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
 
 ### Part 2 — Rejected candidates (REQUIRED)
 

@@ -1,6 +1,6 @@
 ---
 name: pr-content-generator
-description: "Trigger: PR content, contenido PR, PR description, descripción PR, pull request, generar contenido PR, generar descripción PR. Generate PR content from commit analysis following project template. Output ALWAYS in Spanish."
+description: "Use when generating a pull request title and description from the commits in the branch."
 license: Apache-2.0
 metadata:
   author: "theasintota"

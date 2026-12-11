@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Trigger: auditoría seguridad, security audit, revisión seguridad, vulnerabilidades, pentest, hallar vulnerabilidades, analizar seguridad código, security review. Auditoría multi-fase con validación independiente."
+description: "Use when auditing code for security vulnerabilities or triaging specific findings. Guidance only until the user authorizes the full audit workflow."
 ---
 
 # Security Audit

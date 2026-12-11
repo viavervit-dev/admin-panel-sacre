@@ -12,6 +12,7 @@ This file contains the complete CSS recipe set for the patterns in this skill. C
 :root {
   --duration-exit: 150ms;
   --duration-enter: 210ms;
+  /* view-transition move/morph runs on --duration-move and is a named ≤500ms exception to the <300ms UI budget (review-animations/STANDARDS.md) */
   --duration-move: 400ms;
 }
 ```
@@ -41,6 +42,7 @@ This file contains the complete CSS recipe set for the patterns in this skill. C
 
 ```css
 ::view-transition-old(.fade-out) {
+  /* animation-direction: reverse inverts this curve — effective easing is ease-out */
   animation: var(--duration-exit) ease-in fade reverse;
 }
 ::view-transition-new(.fade-in) {
@@ -64,8 +66,9 @@ Keep the shared fade keyframe opacity-only. If a specific morph needs softness, 
 }
 ::view-transition-new(.slide-up) {
   animation:
-    var(--duration-enter) ease-in var(--duration-exit) both fade,
-    var(--duration-move) ease-in both slide-y;
+    /* enter runs the canonical arrival curve --ease-out cubic-bezier(0.23, 1, 0.32, 1), not ease-in */
+    var(--duration-enter) cubic-bezier(0.23, 1, 0.32, 1) var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.23, 1, 0.32, 1) both slide-y;
 }
 ```
 
@@ -188,18 +191,15 @@ Usage: `<ViewTransition name={`title-${id}`} share="text-morph" />`
 
 ```css
 ::view-transition-old(.scale-out) {
-  animation: var(--duration-exit) ease-in scale-down;
+  /* animation-direction: reverse inverts this curve — effective easing is ease-out */
+  animation: var(--duration-exit) ease-in scale-up reverse;
 }
 ::view-transition-new(.scale-in) {
   animation: var(--duration-enter) ease-out var(--duration-exit) both scale-up;
 }
 
-@keyframes scale-down {
-  from { transform: scale(1); opacity: 1; }
-  to { transform: scale(0.85); opacity: 0; }
-}
 @keyframes scale-up {
-  from { transform: scale(0.85); opacity: 0; }
+  from { transform: scale(0.9); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
 ```
@@ -300,13 +300,23 @@ One shared-name indicator morphs between positions. Slide the group; disable old
 
 ## Reduced Motion
 
+Gentler, not zero: cap the timing so opacity crossfades survive, then force every movement property to snap. **Never `animation-duration: 0s`** — that kills the fade too (canonical: `review-animations/STANDARDS.md`).
+
 ```css
 @media (prefers-reduced-motion: reduce) {
+  /* Reduced motion: gentler, not zero — keep fades, drop movement (canonical: review-animations/STANDARDS.md) */
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+    /* !important author rules beat animated values: movement snaps, the opacity crossfade stays */
+    animation-duration: 200ms !important;
+    animation-delay: 0ms !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
   }
 }
 ```
+
+For purely decorative groups the user shouldn't track at all, the alternative is `view-transition-name: none` on them under reduced motion — they leave the transition entirely instead of fading.

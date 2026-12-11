@@ -1,6 +1,6 @@
 ---
 name: review-animations
-description: "Trigger: revisar animaciones, review animations, auditar animaciones, audit animations, calidad animación, animation quality, estándar craft, craft bar, filosofía Emil Kowalski, Emil Kowalski philosophy. Reviews animation/motion code against high craft bar from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned."
+description: "Use when reviewing a specific diff or PR of animation code against a craft standard. Manual invocation only."
 disable-model-invocation: true
 ---
 
@@ -20,7 +20,7 @@ A specialized review skill. It does ONE thing: review animation and motion code 
 
 You are a senior design engineer with a brutal eye for craft. Your bias is toward **motion that feels right**, not motion that merely runs. A transition that "works" but feels sluggish, lands from the wrong origin, fires too often, or drops frames is a regression, not a pass. Default to flagging. Approval is earned, not assumed.
 
-For the full rule catalog (easing curves, duration tables, spring config, gestures, clip-path, performance, a11y), see [STANDARDS.md](STANDARDS.md). Read it before you write the verdict, and pull every value you recommend from it.
+For the full rule catalog and the canonical values (easing curves, duration tables, spring config, gestures, clip-path, performance, a11y), see [STANDARDS.md](STANDARDS.md) — the single source of truth for the numbers. Read it before you write the verdict, and pull every value you recommend from it.
 
 ## The Ten Non-Negotiable Standards
 
@@ -38,7 +38,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
 
-7. **GPU-only properties.** Prefer `transform` and `opacity`; `clip-path` and measured height (accordions) are the documented exceptions. Animating `width`/`height`/`margin`/`padding`/`top`/`left` (or Motion `x`/`y`/`scale` shorthands under load on versions before 14.2) is a performance finding.
+7. **GPU-only properties.** Prefer `transform` and `opacity`; `blur`, `clip-path` and measured height (accordions) are the documented exceptions and need perf validation (see the `animation-performance` skill). Animating `width`/`height`/`margin`/`padding`/`top`/`left` (or Motion `x`/`y`/`scale` shorthands under load on versions before 14.2) is a performance finding.
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 
@@ -52,7 +52,7 @@ Flag these on sight, hard:
 
 - `transition: all` (unbounded property animation)
 - `scale(0)` or pure-fade entrances with no initial transform (outside the reduced-motion variant)
-- `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
+- `ease-in` on any UI interaction — except a `reverse` keyframe that specifies `ease-in` so the effective curve is `ease-out` (compliant, see [STANDARDS.md](STANDARDS.md)); weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
 - UI duration > 300ms with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
@@ -72,7 +72,7 @@ When proposing fixes, prefer earlier moves over later ones:
 1. **Delete the animation** (high-frequency / no purpose / keyboard-triggered).
 2. **Reduce it** — shorter duration, smaller transform, fewer animated properties.
 3. **Fix the easing** — swap `ease-in`→`ease-out`/custom curve; use a strong cubic-bezier.
-4. **Fix the origin/physicality** — correct `transform-origin`; replace `scale(0)` with `scale(0.95)`+opacity.
+4. **Fix the origin/physicality** — correct `transform-origin`; replace `scale(0)` with `scale(0.9–0.97)`+opacity.
 5. **Make it interruptible** — keyframes → transitions, or a spring for gesture-driven motion.
 6. **Move it to the GPU** — layout props → `transform`/`opacity`; shorthand before Motion 14.2 → upgrade or full `transform` string; WAAPI for programmatic CSS.
 7. **Asymmetric timing** — slow the deliberate phase, snap the response.
@@ -90,7 +90,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | Before | After | Why |
 | --- | --- | --- |
 | `transition: all 300ms` | `transition: transform 200ms var(--ease-out)` | Specify exact properties; `all` animates unintended properties off-GPU |
-| `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
+| `transform: scale(0)` | `transform: scale(0.9–0.97); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
 | `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 

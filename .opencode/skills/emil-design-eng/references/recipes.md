@@ -2,7 +2,7 @@
 
 Ready-to-build implementations for the cases that come up most. Start from the recipe, then adapt — don't rebuild from scratch.
 
-Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in SKILL.md.
+Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in `../SKILL.md`.
 
 ---
 
@@ -12,7 +12,7 @@ Any pressable element. Instant feedback that the interface heard the user.
 
 ```css
 .button {
-  transition: transform 160ms var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 }
 
 .button:active {
@@ -169,7 +169,7 @@ Keep it short — this is one of the few animations that costs layout on every f
 
 ## Stagger a group entrance
 
-For a list or grid the user sees occasionally — not for a list they scroll past all day. For group entrances, follow `../choreograph/SKILL.md` (one entrance per container, non-uniform delays).
+For a list or grid the user sees occasionally — not for a list they scroll past all day. For group entrances, follow `../../choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 
 ```css
 .item {
@@ -284,8 +284,10 @@ Four details that separate a good drag from a bad one:
 Settle with a spring so an interrupted drag keeps its velocity:
 
 ```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }
+{ type: "spring", duration: 0.4, bounce: 0 }
 ```
+
+Canonical default is `bounce: 0`; up to `0.2` only when the release itself carried momentum (a flick or a throw). For spring and gesture physics, `apple-design` is the authority.
 
 ---
 

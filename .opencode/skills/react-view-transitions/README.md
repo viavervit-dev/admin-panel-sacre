@@ -18,12 +18,10 @@ An agent skill for implementing smooth, native-feeling animations using React's 
 ```
 react-view-transitions/
 ├── SKILL.md                      # Core skill (always loaded)
-├── AGENTS.md                     # Full compiled document (all references expanded)
 └── references/
     ├── implementation.md         # Step-by-step implementation workflow
     ├── patterns.md               # Real-world patterns and events API
     ├── troubleshooting.md        # Symptom-driven debugging
-    ├── nextjs.md                 # Next.js-specific patterns
     └── css-recipes.md            # Copy-paste CSS animations
 ```
 

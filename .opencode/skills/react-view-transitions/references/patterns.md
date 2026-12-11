@@ -7,8 +7,6 @@ Use the official [React `<ViewTransition>` reference](https://react.dev/referenc
 `useDeferredValue` makes filter updates a transition, activating `<ViewTransition>`:
 
 ```tsx
-'use client';
-
 import { useDeferredValue, useState, ViewTransition, Suspense } from 'react';
 
 export default function SearchableGrid({ itemsPromise }) {
@@ -43,8 +41,6 @@ Per-item `<ViewTransition name={...}>` inside a deferred list triggers cross-fad
 Toggle between grid and detail view with shared element morph:
 
 ```tsx
-'use client';
-
 import { useState, useRef, startTransition, ViewTransition } from 'react';
 
 export default function ItemGrid({ items }) {
@@ -136,7 +132,7 @@ Don't put a manual `viewTransitionName` on the root DOM node inside `<ViewTransi
 
 ## Sliding Indicator (tabs)
 
-One shared-name indicator rendered under the **active** tab morphs between positions on change (slide the group, disable old/new — see [Sliding Indicator](css-recipes.md#sliding-indicator-tab-underline--segmented-pill)). Render it only under the active tab so exactly one element holds `indicatorName`; use a distinct `indicatorName` per tab strip. Trigger the state change inside `startTransition` so the move animates. Whatever owns `active` drives it — local state here, routing in Next (see [Routing-Driven Tabs](nextjs.md#routing-driven-tabs)).
+One shared-name indicator rendered under the **active** tab morphs between positions on change (slide the group, disable old/new — see [Sliding Indicator](css-recipes.md#sliding-indicator-tab-underline--segmented-pill)). Render it only under the active tab so exactly one element holds `indicatorName`; use a distinct `indicatorName` per tab strip. Trigger the state change inside `startTransition` so the move animates. Whatever owns `active` drives it — local state here, or a route-derived active value from the current URL.
 
 ```tsx
 import { useState, useTransition, ViewTransition } from 'react';
@@ -163,7 +159,7 @@ export function Tabs({ tabs, indicatorName = 'tab-indicator' }) {
 }
 ```
 
-Because the state change is a transition, if the newly-active tab renders suspending content the whole update — indicator **and** `aria-current` — waits for it to commit, and the strip feels dead on click. Give the controls an immediate value with `useOptimistic` (drive `aria-current` from it) so feedback is instant while the content streams. The routing variant ([Routing-Driven Tabs](nextjs.md#routing-driven-tabs)) does exactly this: optimistic `aria-current`, committed `active` for the bar.
+Because the state change is a transition, if the newly-active tab renders suspending content the whole update — indicator **and** `aria-current` — waits for it to commit, and the strip feels dead on click. Give the controls an immediate value with `useOptimistic` (drive `aria-current` from it) so feedback is instant while the content streams. The routing variant (tabs driven by the URL) does exactly this: optimistic `aria-current`, committed `active` for the bar.
 
 ## Layout Displacement Morph
 
@@ -214,7 +210,7 @@ function AnimatedCollapse({ open, children }) {
 </Activity>
 ```
 
-Only reach for Activity when there's state worth preserving — a stateless element (e.g. the sliding indicator above) gains nothing from it. In Next.js, layout-hosted chrome already persists across navigations without Activity (see [nextjs.md](nextjs.md#layout-level-viewtransition)).
+Only reach for Activity when there's state worth preserving — a stateless element (e.g. the sliding indicator above) gains nothing from it. In Next.js, layout-hosted chrome already persists across navigations without Activity.
 
 ## Exclude Elements with `useOptimistic`
 
@@ -248,7 +244,7 @@ Imperative control via `onEnter`, `onExit`, `onUpdate`, `onShare`. Return a clea
 <ViewTransition
   onEnter={(instance, types) => {
     const anim = instance.new.animate(
-      [{ transform: 'scale(0.8)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+      [{ transform: 'scale(0.9)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
       { duration: 300, easing: 'ease-out' }
     );
     return () => anim.cancel();
@@ -270,5 +266,5 @@ The `types` array (second argument) lets you vary animation based on transition 
 |------------|----------|
 | Direct toggle (expand/collapse) | 100–200ms |
 | Route transition (slide) | 150–250ms |
-| Suspense reveal (skeleton → content) | 200–400ms |
-| Shared element morph | 300–500ms |
+| Suspense reveal (skeleton → content) | 200–400ms — the view-transition move/morph exception applies to any morph in the reveal |
+| Shared element morph | 300–500ms — named ≤500ms view-transition exception (`review-animations/STANDARDS.md`) |

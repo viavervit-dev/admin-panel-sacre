@@ -17,7 +17,7 @@ For one-shot entrances (a hero, a personal site intro). Each element carries its
 
 ```css
 .stagger > * {
-  animation: enter 0.6s ease both;
+  animation: enter 0.6s cubic-bezier(0.23, 1, 0.32, 1) both; /* authored focal entrance — named ≤800ms exception (review-animations/STANDARDS.md) */
   animation-delay: var(--delay, 0ms);
 }
 
@@ -53,7 +53,7 @@ const list = {
   show: {
     transition: {
       // Delays shrink as the group goes on, so it reads as a wave, not a metronome
-      delayChildren: stagger(0.06, { ease: "easeOut" }),
+      delayChildren: stagger(0.06, { ease: [0.23, 1, 0.32, 1] }),
     },
   },
 };
@@ -144,7 +144,7 @@ const fadeDuration = useMemo(() => {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
-        transition={{ duration: fadeDuration, ease: "easeOut" }}
+        transition={{ duration: fadeDuration, ease: [0.23, 1, 0.32, 1] }}
       >
         {content}
       </motion.div>
@@ -169,7 +169,7 @@ const variants = {
   exit: (d: number) => ({ x: `${-110 * d}%`, opacity: 0 }),
 };
 
-<MotionConfig transition={{ type: "spring", duration: 0.5, bounce: 0 }}>
+<MotionConfig transition={{ type: "spring", duration: 0.4, bounce: 0 }}>
   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
     <motion.div
       key={step}
@@ -194,11 +194,11 @@ For small containers or similar views, swap the 110% slide for a crossfade with 
 
 ```css
 .square {
-  animation: draw 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: draw 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards; /* --ease-in-out token */
 }
 
 .checkmark {
-  animation: draw 0.4s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: draw 0.4s cubic-bezier(0.77, 0, 0.175, 1) forwards;
   animation-delay: 0.5s; /* just before the square's 0.6s ends */
 }
 

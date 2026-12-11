@@ -1,6 +1,6 @@
 ---
 name: tailwind-4-docs
-description: "Trigger: Tailwind, tailwind, CSS, estilos, styles, utilidades, utilities, clases, classes, v4, versión 4, migrar, migrate, configurar, configure. Tailwind CSS v4 docs, utilities, variants, configuration, migration from v3. Official documentation with gotcha checks."
+description: "Use when writing or debugging Tailwind CSS v4 utilities, variants, or configuration, or migrating from v3. Requires the local docs snapshot to be initialized."
 compatibility: Requires git, Python 3, and internet access to initialize the Tailwind docs snapshot from tailwindcss.com.
 ---
 
