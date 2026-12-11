@@ -55,6 +55,48 @@ El admin panel hace posible la operación de la tienda virtual Sacré, que a su 
 - Alcance geográfico: Ecuador (envíos nacionales vía Servientrega + recargo)
 - Moneda: USD (Ecuador usa dólar)
 
+## Identidad de marca y estilo visual
+
+### Fundamento
+
+La identidad visual de Sacré nace de la espiritualidad del Sagrado Corazón, no de convenciones de marketing. La brújula es la mansedumbre y humildad del Corazón de Jesús (Mt 11,29): el diseño debe comunicar **caridad, dignidad y serenidad**, nunca espectáculo ni urgencia comercial. En el panel de administración la identidad se *respira* (acentos, tipografía, tono), no se impone: es una herramienta de trabajo al servicio de un fin sobrenatural.
+
+### Simbolismo cromático (raíz litúrgica)
+
+- **Rojo vivo** — amor, sangre, sacrificio (caridad ardiente de las llamas del Corazón). Color de máximo valor devocional: se reserva para la marca (logo, momentos clave). **No** se usa como color global de interfaz ni se confunde con el rojo funcional de errores/acciones destructivas, que es un asunto de usabilidad aparte.
+- **Dorado sobrio (no metálico, no estridente)** — luz divina, solemnidad, alegría. En la liturgia el dorado distingue y ennoblece: en el panel cumple ese rol como acento de acción principal y estado activo de navegación.
+- **Blanco / marfil cálido** — pureza, luz. Base neutra del panel (fondos, superficies), análoga al blanco litúrgico: campo sereno sobre el que un solo acento destaca.
+- **Violeta** — preparación, penitencia. No es color de la marca; podría reservarse en el futuro para codificación funcional (p. ej. distinguir el catálogo mayorista) si hace falta, nunca decorativo.
+- Verdes y otros colores: solo semánticos (éxito, advertencia, información). Los estados funcionales tienen precedencia sobre la marca.
+
+### Personalidad y estilo
+
+- Sereno, cálido, digno, preciso. Densidad de información alta con jerarquía tranquila: espacio en blanco, tipografía antes que ornamento.
+- **Tipografía**: sans moderna y neutra para datos y UI (Geist, ya instalada); un aire clásico/editorial reservado a logotipo y títulos de marca. Los tokens definitivos viven en `src/styles/`, no en este documento.
+- **Iconografía**: Lucide, trazo fino, uso funcional. Nada de filigrana barroca, marcos ornamentales ni imágenes sagradas como decoración.
+
+### Tratamiento de lo sagrado
+
+Los productos son artículos devocionales (imágenes del Sagrado Corazón, santos, sacramentales):
+- Las imágenes sagradas se muestran con respeto: sin cortes que des figuren, sin overlays que las degraden, como contenido en su tamaño digno.
+- Nunca usar símbolos sagrados como mascota, emoji decorativo o adorno de UI.
+- El corazón del Sagrado Corazón no se confunde con el corazón romántico/genérico.
+
+### Tono de voz (UI)
+
+- Español de Ecuador, claro y humano; tratamiento respetuoso, cercano sin familiaridad.
+- Sin lenguaje de marketing ni urgencia artificial ("¡oferta!", cuentas regresivas, presiones de compra). Aquí no se vende: se gestiona el sostenimiento de un apostolado.
+- "Sacré" siempre con tilde; mayúsculas respetuosas para referencias divinas (Dios, Jesús, Corazón de Jesús).
+
+### Haz / No haz
+
+| Haz | No hagas |
+|---|---|
+| Campos neutros cálidos con un acento dorado puntual | Fondo rojo, dorado en superficies grandes, rojo devocional en estados de error |
+| Claridad y densidad de herramienta profesional | Ornamento religioso visual, "estética de estampa" |
+| La marca aparece donde importa (logo, acción primaria, momentos de éxito) | La marca en cada píxel |
+| Respeto visual hacia cada artículo devocional | Tratar lo sagrado como mercancía (thumbnails degradantes, emojis piadosos) |
+
 ## Arquitectura
 - **Este repositorio**: Frontend del panel de administración (React + TypeScript + Tailwind)
 - **API backend**: Python + FastAPI en otro repositorio (este frontend consume sus endpoints)
